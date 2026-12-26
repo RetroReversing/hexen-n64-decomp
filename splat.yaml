@@ -1,0 +1,92 @@
+name: Hexen (North America)
+sha1: 2ff15477769e26e032a81db7b95c651d00235615
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: hexen
+  target_path: baserom.z64
+  elf_path: build/hexen.elf
+  base_path: .
+  platform: n64
+  compiler: IDO
+  ld_script_path: hexen.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path:
+  - symbol_addrs.txt
+  reloc_addrs_path:
+  - reloc_addrs.txt
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  create_bss_pads: false
+segments:
+- name: header
+  type: header
+  start: 0
+- name: ipl3
+  type: bin
+  start: 64
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147791872
+  subsegments:
+  - - 4096
+    - hasm
+- name: main
+  type: code
+  start: 4176
+  vram: 2147791952
+  follows_vram: entry
+  bss_size: 409840
+  subsegments:
+  - - 4176
+    - c
+    - main
+  - - 109452
+    - rodata
+    - main_data_1AB8C
+  - - 109456
+    - rodata
+    - main_data_1AB90
+  - - 110016
+    - data
+  - type: bss
+    vram: 2147922928
+- name: code_803BA800
+  type: code
+  start: 135152
+  vram: 2151393280
+  subsegments:
+  - - 135152
+    - c
+    - code_803BA800
+- type: bin
+  start: 139028
+- name: code_803BB730
+  type: code
+  start: 139040
+  vram: 2151397168
+  subsegments:
+  - - 139040
+    - c
+    - code_803BB730
+- type: bin
+  start: 149904
+- name: program_800CF4E0
+  type: code
+  start: 8388608
+  vram: 2148332768
+  subsegments:
+  - - 8388608
+    - c
+    - program_800CF4E0
+  - - 8721768
+    - data
+    - program_800CF4E0
+- - 8835792
