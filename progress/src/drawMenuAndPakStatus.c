@@ -12,9 +12,9 @@ s32 drawCenteredMsg();
 s32 drawSlotList();
 s32 getTicTime();
 s32 cacheLump(void *, s32);
-extern s32 D_80068660;
+extern s32 menuOpenFlag;
 extern s32 pakPresentCount;
-extern s32 pakStatus[];
+extern s32 pakPortReady[];
 extern s32 pakFreeNotes[];
 extern s32 pakFreeBlocks[];
 extern s32 pakHasSaveFile[];
@@ -25,7 +25,7 @@ extern Slot *currentMenu;
 extern s32 itemOn;
 extern s32 titleAnimTick;
 extern s32 loadGameTimer;
-extern s32 messageParam;
+extern s32 messageBoxY;
 extern s32 messageActive;
 extern s32 s_ALL_NOTES_USED_8013BE18;
 extern s32 s_A_CONTROLLER_PAK_CANNOT_8013BD94;
@@ -51,7 +51,7 @@ void drawMenuAndPakStatus(void) {
     s32 y;
     Ent *ent;
 
-    if (D_80068660 != 0) {
+    if (menuOpenFlag != 0) {
         readControllerInputs();
     }
     flushPaletteTint();
@@ -74,7 +74,7 @@ void drawMenuAndPakStatus(void) {
             y = currentMenu->base + itemOn * 0x14 - 1;
             if (loadGameTimer != 0) {
                 x = loadGameTimer;
-                y = messageParam;
+                y = messageBoxY;
             }
             drawPatchAt(x - 0x1C, y,
                 cacheLump((titleAnimTick & 0x10) ? &s_M_SLCTR1_8013BD54 : &s_M_SLCTR2_8013BD60, 0x62));
@@ -94,7 +94,7 @@ void drawMenuAndPakStatus(void) {
             } else {
                 x = 0;
                 for (i = 0; i < pakPresentCount; i++) {
-                    if (pakStatus[i] != 0) {
+                    if (pakPortReady[i] != 0) {
                         x |= 1 << i;
                     }
                 }

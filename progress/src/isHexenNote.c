@@ -1,4 +1,4 @@
-extern u8 noteExtBuf[];
+extern u8 pakNoteExt[];
 extern u8 hexenNoteName[];
 
 /* Checks a Controller Pak note: the 16-byte game name must equal "HEXEN" (encoded) and the
@@ -7,7 +7,7 @@ s32 isHexenNote(u8 *gameName, u8 *ext) {
     s32 i;
     s32 ok;
 
-    noteExtBuf[0] = 0;
+    pakNoteExt[0] = 0;
     ok = 1;
     for (i = 0; i < 16; i++) {
         if (gameName[i] != hexenNoteName[i]) {
@@ -15,7 +15,7 @@ s32 isHexenNote(u8 *gameName, u8 *ext) {
         }
     }
     for (i = 0; i < 4; i++) {
-        if (ext[i] != noteExtBuf[i]) {
+        if (ext[i] != pakNoteExt[i]) {
             ok = 0;
         }
     }

@@ -8,9 +8,9 @@ typedef struct { s32 next; s32 state; s32 flags; void *framebuffer; OSTask_t lis
 typedef struct { OSScTask task; u8 pad58[0x10]; s16 msg68; u8 pad6A[0x1E]; void *fb; s32 pad8C; } GfxTask; /* 0x90 */
 extern GfxTask gfxTasks[2];
 extern OSScTask *curGfxTask;
-extern s32 paletteBankBase, gfxTaskPending, gfxFrameActive;
+extern s32 gfxBankIndex, gfxTaskPending, gfxFrameActive;
 extern Gfx *gDisplayListPos, *gfxDisplayListStart;
-extern u8 rspBootUcode[], rspBootUcodeEnd[], rspUcode[], rspUcodeData[], rspUcodeEnd[], rspOutputBuf[], rspOutputBufEnd[], rspYieldData[], gfxMsgQueue[];
+extern u8 rspBootUcode[], rspBootUcodeEnd[], rspUcode[], rspUcodeData[], rspUcodeEnd[], rspOutputBuf[], audioHeapArea[], rspYieldData[], gfxMsgQueue[];
 void waitGfxTaskDone(void); void osWritebackDCacheAll(void); void sendGfxTask(void);
 /* Ends the display list, fills in the RSP task for the current palette bank,
  * and sends it to the graphics thread. Waits for the previous task first. */
@@ -19,7 +19,7 @@ void gfxSubmitFrame(void) {
     gfxTaskPending = 1;
     gDPFullSync(gDisplayListPos++);
     gSPEndDisplayList(gDisplayListPos++);
-    curGfxTask = &gfxTasks[paletteBankBase].task;
+    curGfxTask = &gfxTasks[gfxBankIndex].task;
     curGfxTask->list.data_ptr = gfxDisplayListStart;
     curGfxTask->list.data_size = gDisplayListPos - gfxDisplayListStart;
     curGfxTask->list.type = 1;
@@ -33,14 +33,14 @@ void gfxSubmitFrame(void) {
     curGfxTask->list.dram_stack = 0;
     curGfxTask->list.dram_stack_size = 0;
     curGfxTask->list.output_buff = rspOutputBuf;
-    curGfxTask->list.output_buff_size = rspOutputBufEnd;
+    curGfxTask->list.output_buff_size = audioHeapArea;
     curGfxTask->list.yield_data_ptr = rspYieldData;
     curGfxTask->list.yield_data_size = 0xC00;
     curGfxTask->next = 0;
     curGfxTask->flags = 0x23;
     curGfxTask->msgQ = gfxMsgQueue;
-    curGfxTask->msg = &gfxTasks[paletteBankBase].msg68;
-    curGfxTask->framebuffer = gfxTasks[paletteBankBase].fb;
+    curGfxTask->msg = &gfxTasks[gfxBankIndex].msg68;
+    curGfxTask->framebuffer = gfxTasks[gfxBankIndex].fb;
     osWritebackDCacheAll();
     sendGfxTask();
 }

@@ -5,11 +5,11 @@ extern u16 D_80000400[];
 extern u16 D_80025C00[];
 extern s32 osTvType;
 extern OSViMode osViModeTable[];
-extern s32 D_8006B750[], contMsgQueue[], D_80076A18[], D_80076A48[], D_80076A58[], gfxMsgQueue[], D_80076D98[], piDmaQueue[], D_80076DD0[];
+extern s32 sAudioHeapDesc[], contMsgQueue[], sViRetraceMsgQueue[], sContMsgBuf[], sViRetraceMsgBuf[], gfxMsgQueue[], sGfxMsgBuf[], piDmaQueue[], sPiDmaMsgBuf[];
 extern u8 retraceSched[];
-extern u8 D_80074778[0x2000];
+extern u8 sInitGraphicsThreadStack[0x2000];
 extern Task gfxTasks[];
-extern u8 rspOutputBufEnd[0x2A780];
+extern u8 audioHeapArea[0x2A780];
 void osCreateScheduler(void *, void *, s32, u8, u8);
 void osScAddClient(void *, void *, void *);
 void audioInit(void *);
@@ -30,9 +30,9 @@ void osViSwapBuffer(void *);
     s32 i;
     u8 viMode;
 
-    osCreateMesgQueue(D_80076A18, D_80076A58, 1);
-    osCreateMesgQueue(contMsgQueue, D_80076A48, 4);
-    osViSetEvent(D_80076A18, 0, 1);
+    osCreateMesgQueue(sViRetraceMsgQueue, sViRetraceMsgBuf, 1);
+    osCreateMesgQueue(contMsgQueue, sContMsgBuf, 4);
+    osViSetEvent(sViRetraceMsgQueue, 0, 1);
     osSetEventMesg(5, contMsgQueue, 1);
     for (i = 0; i < 320 * 240; i++) {
         D_80000400[i] = D_80025C00[i] = 0;
@@ -47,22 +47,22 @@ void osViSwapBuffer(void *);
     }
     osViSetMode(&osViModeTable[viMode]);
     osViSwapBuffer(D_80000400);
-    pakManagerMenu(contMsgQueue, D_80076A18);
+    pakManagerMenu(contMsgQueue, sViRetraceMsgQueue);
     osContSetCh(4);
-    osCreateMesgQueue(piDmaQueue, D_80076DD0, 8);
+    osCreateMesgQueue(piDmaQueue, sPiDmaMsgBuf, 8);
     loadGameSegments();
-    osCreateScheduler(retraceSched, D_80074778 + 0x2000, 5, viMode, 1);
+    osCreateScheduler(retraceSched, sInitGraphicsThreadStack + 0x2000, 5, viMode, 1);
     osViSetSpecialFeatures(0x6A);
     gfxTasks[0].type = 2;
     gfxTasks[0].fb = D_80000400;
     gfxTasks[1].type = 2;
     gfxTasks[1].fb = D_80025C00;
-    osCreateMesgQueue(gfxMsgQueue, D_80076D98, 8);
+    osCreateMesgQueue(gfxMsgQueue, sGfxMsgBuf, 8);
     osScAddClient(retraceSched, schedClient, gfxMsgQueue);
     scanControllerPaks();
     for (i = 0; i < 0x2A780; i++) {
-        rspOutputBufEnd[i] = 0;
+        audioHeapArea[i] = 0;
     }
-    audioInit(D_8006B750);
+    audioInit(sAudioHeapDesc);
     gameLoop();
 }

@@ -406,7 +406,7 @@ typedef struct PVoice_s {
 void            func_800765F8(ALParam *param);
 void            synthFreePVoice(ALSynth *drvr, PVoice *pvoice);
 extern u32		 osVirtualToPhysical(void *);
-extern s16 D_80069960[];
+extern s16 fxMixGainTable[];
 extern	f64	__pow(f64, f64);
 static  Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
  s32 sampleOffset, Acmd *p) ;
@@ -452,15 +452,15 @@ Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
                   tmp = ((s32)param->volume * (s32)param->volume) >> 15;
                   e->volume = (s16) tmp;
                   e->pan    = param->pan;
-                  e->dryamt = D_80069960[param->fxMix];
-                  e->wetamt = D_80069960[128  - param->fxMix - 1];
+                  e->dryamt = fxMixGainTable[param->fxMix];
+                  e->wetamt = fxMixGainTable[128  - param->fxMix - 1];
                   if (param->samples) {
                       e->cvolL  = 1;
                       e->cvolR  = 1;
                   } else {
-                      e->cvolL = (e->volume * D_80069960[e->pan]) >> 15;
+                      e->cvolL = (e->volume * fxMixGainTable[e->pan]) >> 15;
                       e->cvolR = (e->volume *
- D_80069960[128  - e->pan - 1]) >> 15;
+ fxMixGainTable[128  - e->pan - 1]) >> 15;
                   }
                   if (f->source) {
                       union {
@@ -478,9 +478,9 @@ Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
           case (AL_FILTER_SET_VOLUME):
 	      ptr = _pullSubFrame(e, &inp, &loutp, samples, sampleOffset, ptr);
               if (e->delta >= e->segEnd){
-                  e->ltgt = (e->volume * D_80069960[e->pan]) >> 15;
+                  e->ltgt = (e->volume * fxMixGainTable[e->pan]) >> 15;
                   e->rtgt = (e->volume *
- D_80069960[128  - e->pan - 1]) >> 15;
+ fxMixGainTable[128  - e->pan - 1]) >> 15;
                   e->delta = e->segEnd;    
                   e->cvolL = e->ltgt;
                   e->cvolR = e->rtgt;
@@ -500,8 +500,8 @@ Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
                   e->segEnd = e->ctrlList->moredata.i;
               }
               if (e->ctrlList->type == AL_FILTER_SET_FXAMT){
-                  e->dryamt = D_80069960[e->ctrlList->data.i];
-                  e->wetamt = D_80069960[128  - e->ctrlList->data.i - 1];
+                  e->dryamt = fxMixGainTable[e->ctrlList->data.i];
+                  e->wetamt = fxMixGainTable[128  - e->ctrlList->data.i - 1];
               }
               e->first = 1;
               break;
@@ -564,11 +564,11 @@ Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
     {										Acmd *_a = (Acmd *)ptr++;																_a->words.w0 = (((unsigned int) (((unsigned int)(8) & ((0x01 << ( 8)) - 1)) << ( 24)))  | ((unsigned int) (((unsigned int)( 0x08) & ((0x01 << ( 8)) - 1)) << ( 16)))  |				((unsigned int) (((unsigned int)( 1408 + *outp) & ((0x01 << ( 16)) - 1)) << ( 0))) ); 					_a->words.w1 = ((unsigned int) (((unsigned int)( 1728 + *outp) & ((0x01 << ( 16)) - 1)) << ( 16)))  | ((unsigned int) (((unsigned int)( 	       2048 + *outp) & ((0x01 << ( 16)) - 1)) << ( 0))) ;		} ;
     if (e->first){
 	e->first = 0;
-        e->ltgt = (e->volume * D_80069960[e->pan]) >> 15;
+        e->ltgt = (e->volume * fxMixGainTable[e->pan]) >> 15;
         e->lratm = envMixerCalcRate((f64)e->cvolL, (f64)e->ltgt,
  e->segEnd, &(e->lratl));
         e->rtgt = (e->volume *
-                   D_80069960[128  - e->pan - 1]) >> 15;
+                   fxMixGainTable[128  - e->pan - 1]) >> 15;
         e->rratm = envMixerCalcRate((f64)e->cvolR, (f64)e->rtgt, e->segEnd,
  &(e->rratl));
         {										Acmd *_a = (Acmd *)ptr++;																_a->words.w0 = (((unsigned int) (((unsigned int)(9) & ((0x01 << ( 8)) - 1)) << ( 24)))  | ((unsigned int) (((unsigned int)( 0x02 | 0x04) & ((0x01 << ( 16)) - 1)) << ( 16)))  |				((unsigned int) (((unsigned int)( e->cvolL) & ((0x01 << ( 16)) - 1)) << ( 0))) ); 					_a->words.w1 = ((unsigned int) (((unsigned int)( 0) & ((0x01 << ( 16)) - 1)) << ( 16)))  | ((unsigned int) (((unsigned int)( 0) & ((0x01 << ( 16)) - 1)) << ( 0))) ;		} ;

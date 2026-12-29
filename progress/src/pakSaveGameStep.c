@@ -2,18 +2,18 @@ void clearMemory(void *, s32, s32);
 typedef struct { u32 file_size, game_code; u16 company_code; char ext_name[4]; char game_name[16]; } PfsSt;
 typedef struct { u8 b[0x68]; } PfsT;
 typedef struct { s32 unk0, unk4, pad8[13], unk3C[4], unk4C[4], unk5C[4]; PfsT pfs[4]; PfsSt state[256]; char names[256][17]; u8 types[256]; } pak_t;
-extern s32 pakCurrent;
+extern s32 pakSelectedPort;
 extern pak_t *pakInfo;
-extern s32 pakStatus[], loadGameState, loadGameTimer, D_8014A668, D_8014A66C, nameEntrySlot, nameEntryCursor, nameEntryLen, D_8014A600, D_8014A604, pakSlotFile[];
+extern s32 pakPortReady[], saveLoadStep, loadGameTimer, D_8014A668, D_8014A66C, nameEntrySlot, nameEntryCursor, nameEntryLen, D_8014A600, D_8014A604, pakSlotFile[];
 extern u8 nameEntryChars[], nameEntryBuf[], *D_8014A670;
-extern u32 D_80136FF4;
-extern u16 D_80136FF8;
-extern u8 noteExtBuf[], hexenNoteName[];
+extern u32 hexenNoteGameCode;
+extern u16 pakCompanyCode;
+extern u8 pakNoteExt[], hexenNoteName[];
 void func_80119880(s32, s32, void *);
 typedef struct { u8 b[4]; s16 unk4, unk6; u8 pad[8]; } padin_t;
 extern padin_t keyDown[];
-extern s32 menuPlayerNum, D_80131944, intermissionLoaded, D_80136B04[];
-extern s16 D_80136E98;
+extern s32 menuPlayerNum, skipFrameSwapFlag, intermissionLoaded, pakSaveSlotStatusDef[];
+extern s16 optSaveSizeFlag;
 extern u8 lzhufInputChunk[];
 extern char D_8013C43C[], D_8013C448[], D_8013C460[], D_8013C480[], D_8013C490[], D_8013C4A4[], D_8013C4B0[], D_8013C4C0[], D_8013C4DC[], D_8013C4E8[];
 void pakAllocWorkArea(void);
@@ -50,7 +50,7 @@ void showHudMessage(char *, s32, s32);
     s32 file_no;
     char buf[256];
     u8 st[32];
-    switch (loadGameState) {
+    switch (saveLoadStep) {
     case 0:
         pakAllocWorkArea();
         D_8014A600 = 0;
@@ -59,11 +59,11 @@ void showHudMessage(char *, s32, s32);
     case 1:
         loadGameTimer = 400;
         if (D_8014A670) {
-            loadGameState = 3;
+            saveLoadStep = 3;
             break;
         }
         drawPakSaveMessages();
-        loadGameState++;
+        saveLoadStep++;
         break;
     case 2:
         if (D_8014A670) {
@@ -75,24 +75,24 @@ void showHudMessage(char *, s32, s32);
         gfxSubmitFrameAndSwapPalette();
         waitGfxTaskDone();
         D_8014A668 = D_8014A66C = packHubState(&D_8014A670);
-        if (D_80136E98 && D_8014A66C < 0x5A00) D_8014A668 = 0x5A00;
-        loadGameState++;
+        if (optSaveSizeFlag && D_8014A66C < 0x5A00) D_8014A668 = 0x5A00;
+        saveLoadStep++;
         pakSetNextLabel();
         gfxBeginFrameForLayout();
         resetTriBatches();
-        D_80131944 = 1;
+        skipFrameSwapFlag = 1;
         renderViewportLayout();
         dlLoadTintPalette();
         setAutomapGfxState();
         drawPakSaveMessages();
     case 3:
         pakSetNextLabel();
-        if (pakCurrent < 0) nameEntrySlot = -1;
+        if (pakSelectedPort < 0) nameEntrySlot = -1;
         D_8014A600++;
         err = D_8014A668;
         err = err >> 8;
         drawMenuHeader(D_8013C43C, 0x10);
-        if (pakCurrent >= 0 && pakStatus[pakCurrent]) {
+        if (pakSelectedPort >= 0 && pakPortReady[pakSelectedPort]) {
             drawCenteredYellowMsg(D_8013C448, 0x82);
             drawCenteredYellowMsg(D_8013C460, 0x8C);
         } else {
@@ -102,7 +102,7 @@ void showHudMessage(char *, s32, s32);
         }
         drawControllerPakStatus(0x20);
         loadGameTimer = 0;
-        pakDrawSlotStatus(D_80136B04);
+        pakDrawSlotStatus(pakSaveSlotStatusDef);
         dir = 0;
         if (keyDown[menuPlayerNum * 3].unk6) dir = -1;
         if (keyDown[menuPlayerNum * 3].unk4) dir = 1;
@@ -123,7 +123,7 @@ void showHudMessage(char *, s32, s32);
         loadGameTimer = 400;
         pakSetTextBase();
         func_80119880(100, 68, cacheLumpNum(getLumpNumForName(D_8013C4A4), 0x62));
-        loadGameState++;
+        saveLoadStep++;
         break;
     case 6:
     case 7:
@@ -131,35 +131,35 @@ void showHudMessage(char *, s32, s32);
     case 9:
         audioSetMusicState(10);
         intermissionLoaded = 0;
-        if (pakSlotFile[nameEntrySlot] >= 0 && !func_80057DA0(&pakInfo->pfs[pakCurrent], pakSlotFile[nameEntrySlot], st)) pakDeleteFile(st);
+        if (pakSlotFile[nameEntrySlot] >= 0 && !func_80057DA0(&pakInfo->pfs[pakSelectedPort], pakSlotFile[nameEntrySlot], st)) pakDeleteFile(st);
         for (i = 0; i < 16; i++) D_8014A670[i] = nameEntryBuf[i];
-        noteExtBuf[0] = 0;
-        if (!pakAllocateFile(&pakInfo->pfs[pakCurrent], D_80136FF8, D_80136FF4, hexenNoteName, noteExtBuf, D_8014A668, &file_no)) {
+        pakNoteExt[0] = 0;
+        if (!pakAllocateFile(&pakInfo->pfs[pakSelectedPort], pakCompanyCode, hexenNoteGameCode, hexenNoteName, pakNoteExt, D_8014A668, &file_no)) {
             err = 0;
-            for (i = 0; i < D_8014A66C; i += 256) err += func_800574C0(&pakInfo->pfs[pakCurrent], file_no, 1, i, 256, D_8014A670 + i);
+            for (i = 0; i < D_8014A66C; i += 256) err += func_800574C0(&pakInfo->pfs[pakSelectedPort], file_no, 1, i, 256, D_8014A670 + i);
             clearMemory(lzhufInputChunk, 0, 256);
-            for (; i < D_8014A668; i += 256) err += func_800574C0(&pakInfo->pfs[pakCurrent], file_no, 1, i, 256, lzhufInputChunk);
+            for (; i < D_8014A668; i += 256) err += func_800574C0(&pakInfo->pfs[pakSelectedPort], file_no, 1, i, 256, lzhufInputChunk);
             if (!err) {
                 D_8014A670[16] = 'B';
-                if (!func_800574C0(&pakInfo->pfs[pakCurrent], file_no, 1, 0, 256, D_8014A670)) {
+                if (!func_800574C0(&pakInfo->pfs[pakSelectedPort], file_no, 1, 0, 256, D_8014A670)) {
                     gfxBeginFrameForLayout();
-                    D_80131944 = 1;
+                    skipFrameSwapFlag = 1;
                     closeMenu();
                     break;
                 }
             }
         }
-        loadGameState++;
-        if (loadGameState < 10) {
+        saveLoadStep++;
+        if (saveLoadStep < 10) {
             drawCenteredMenuText(D_8013C4B0, 0x82);
-            func_80055564(buf, D_8013C4C0, loadGameState - 6);
+            func_80055564(buf, D_8013C4C0, saveLoadStep - 6);
             drawCenteredMenuText(buf, 0x96);
         }
         func_80119880(100, 68, cacheLumpNum(getLumpNumForName(D_8013C4DC), 0x62));
         break;
     case 10:
         pakSetNextLabel();
-        loadGameState = 3;
+        saveLoadStep = 3;
         showHudMessage(D_8013C4E8, 0x8A, 0x96);
         break;
     }

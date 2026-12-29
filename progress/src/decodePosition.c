@@ -8,36 +8,36 @@
 #define R (T - 1)
 #define MAX_FREQ 0x8000
 #define text_buf textBuf
-#define lson D_8007BFD0
+#define lson lzhufLson
 #define rson D_8007DFD8
-#define dad D_800801E0
+#define dad lzhufDad
 #define freq freq
-#define prnt prnt
+#define lzhufParent lzhufParent
 #define son son
-#define match_position D_800836CE
-#define match_length D_800836D0
-#define getbit D_800836D4
-#define putbit D_800836D8
+#define match_position lzhufMatchPosition
+#define match_length lzhufMatchLength
+#define getbit lzhufBitIndex
+#define putbit lzhufBitCount
 #define inbuf lzhufInputChunk
-#define inptr inptr
+#define lzhufInputPtr lzhufInputPtr
 #define outptr outptr
-#define d_code D_80068320
-#define d_len D_80068420
-#define p_len D_800682A0
-#define p_code D_800682E0
+#define d_code lzhDecodeCode
+#define d_len lzhufPosBitLen
+#define p_len lzhufPosCodeBitLen
+#define p_code lzhufPCode
 extern u8 text_buf[N + F];
 extern s16 lson[N + 1];
 extern s16 rson[N + 257];
 extern s16 dad[N + 1];
 extern u16 freq[T + 1];
-extern s16 prnt[T + N_CHAR];
+extern s16 lzhufParent[T + N_CHAR];
 extern s16 son[T];
 extern s16 match_position;
 extern s16 match_length;
 extern s32 getbit;
 extern s32 putbit;
 extern u8 inbuf[];
-extern u8 *inptr;
+extern u8 *lzhufInputPtr;
 extern u8 *outptr;
 extern u8 d_code[256];
 extern u8 d_len[256];
@@ -52,24 +52,24 @@ s16 decodePosition(void) {
     u8 b[2];
 
     if (getbit != 0) {
-        b[1] = *inptr++;
-        if (inptr == inbuf + 0x3FF0) {
+        b[1] = *lzhufInputPtr++;
+        if (lzhufInputPtr == inbuf + 0x3FF0) {
             lzhufRefillInput();
-            inptr = inbuf;
+            lzhufInputPtr = inbuf;
         }
-        b[0] = *inptr;
+        b[0] = *lzhufInputPtr;
         i = *(u16 *) b;
         i >>= getbit;
-        b[1] = inptr[0];
-        b[0] = inptr[1];
+        b[1] = lzhufInputPtr[0];
+        b[0] = lzhufInputPtr[1];
         k = *(u16 *) b;
     } else {
-        i = *inptr++;
-        if (inptr == inbuf + 0x3FF0) {
+        i = *lzhufInputPtr++;
+        if (lzhufInputPtr == inbuf + 0x3FF0) {
             lzhufRefillInput();
-            inptr = inbuf;
+            lzhufInputPtr = inbuf;
         }
-        k = *inptr;
+        k = *lzhufInputPtr;
     }
     i &= 0xFF;
     c = d_code[i] << 6;
@@ -79,10 +79,10 @@ s16 decodePosition(void) {
     getbit += j;
     if (getbit >= 8) {
         getbit -= 8;
-        inptr++;
-        if (inptr == inbuf + 0x3FF0) {
+        lzhufInputPtr++;
+        if (lzhufInputPtr == inbuf + 0x3FF0) {
             lzhufRefillInput();
-            inptr = inbuf;
+            lzhufInputPtr = inbuf;
         }
     }
     c = c + (((i << j) + k) & 0x3F);
