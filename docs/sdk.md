@@ -14,7 +14,7 @@ Code that came with the console's SDK or another library, not written for this g
 | libultra handwritten assembly | libultra 2.0I–2.0L | 8: `__osSetSR`, `__osGetSR`, `__osSetFpcCsr`, `osMapTLBRdb`, `__osRestoreInt`, … | 368 bytes |
 | libultra handwritten assembly | libultra 2.0I | 5: `__osEnqueueThread`, `bzero`, `__osDisableInt`, `guMtxXFMF`, `bcopy` | 1,192 bytes |
 | SDK |  | 2: [schedulerExecTasks](../src/main/schedulerExecTasks.c "[[schedulerExecTasks]]"), [schedulerTaskComplete](../src/main/schedulerTaskComplete.c "[[schedulerTaskComplete]]") | 304 bytes |
-| libultra |  | 2: [fsin](../src/main/fsin.c "[[fsin]]"), `__osDispatchThread` | 836 bytes |
+| libultra |  | 2: [fsin](../src/libultra/fsin.c "[[fsin]]"), `__osDispatchThread` | 836 bytes |
 | LIB 2.0H / LIBNOS_J.A / sha256:40f41a750b7f72bf7385c2dc423a71eb756ebe7710f41b112bb7a59d152c9504 |  | 2: `canvas_u8_to_str`, `canvas_puts` | 232 bytes |
 | libultra handwritten assembly | data cache writeback, \`move\` form | 1: `osWritebackDCache` | 116 bytes |
 | libultra handwritten assembly | instruction cache invalidation, \`move\` form | 1: `osInvalICache` | 116 bytes |
@@ -90,7 +90,7 @@ None recognised.
 | `0x80059BC0` | `alSynSetPan` | `alSynSetPan` | decompals/ultralib e24c836796df | Sets the stereo pan of a synthesizer voice. | Exact bytes |
 | `0x80059C50` | `alSynSetVol` | `alSynSetVol` | decompals/ultralib e24c836796df | Ramps a synthesizer voice's volume to a target over a given time. | Exact bytes |
 | `0x80059CF0` | `alSynSetPitch` | `alSynSetPitch` | decompals/ultralib e24c836796df | Sets the pitch ratio of a synthesizer voice. | Exact bytes |
-| `0x80059D80` | [fsin](../src/main/fsin.c "[[fsin]]") | `fsin` | libultra | Returns the sine of a float angle in radians, using libultra's fast approximation. | Its name |
+| `0x80059D80` | [fsin](../src/libultra/fsin.c "[[fsin]]") | `fsin` | libultra | Returns the sine of a float angle in radians, using libultra's fast approximation. | Its name |
 | `0x80059F40` | `__osSetSR` | `__osSetSR` | libultra handwritten assembly |  | Exact bytes |
 | `0x80059F50` | `__osGetSR` | `__osGetSR` | libultra handwritten assembly |  | Exact bytes |
 | `0x80059F60` | `__osSetFpcCsr` | `__osSetFpcCsr` | libultra handwritten assembly |  | Exact bytes |
