@@ -1,5 +1,5 @@
-#include "common_local_source_644245094568.h"
-
+#include "decompdecomp_sync_dfbbeacd4ea3173ce162.h"
+#line 1 "func.c"
 /* context.h for HEXEN: shared by every function. Agents grow it with edit_context:
  * add a prototype or struct the moment you work one out, so the next function benefits. */
 
@@ -40,7 +40,7 @@ typedef struct {
 } OSSched;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 osSendMesg(OSMesgQueue *, OSMesg, s32);
-extern int D_80069660, D_80069664;
+extern int rdpBusy, D_80069664;
 #define osRecvMesg func_80054FC0
 #define osSendMesg func_800555C0
 #define osViBlack func_8005C6A0
@@ -61,7 +61,7 @@ void osSpTaskStartGo(OSTask *);
 s32 osDpSetNextBuffer(void *, u64);
 void osSpTaskYield(void);
 u32 osSpTaskYielded(OSTask *);
-#define dp_busy D_80069660
+#define dp_busy rdpBusy
 #define dpCount D_80069664
 #define __scHandleRDP noopHook
 #define __scHandleRSP noopVoid
@@ -560,3 +560,4 @@ void osCreateScheduler(OSSched *sc, void *stack, s32 priority,
     osCreateThread(&sc->thread, 4, schedulerThread, (void *)sc, stack, priority);
     osStartThread(&sc->thread);
 }
+
