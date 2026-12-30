@@ -9,7 +9,7 @@ Found from the vtables constructors store. The size is the least it can be: the 
 | Class | Virtual table | Base class | Virtual functions | Fields seen | At least | Methods |
 | --- | --- | --- | --- | --- | --- | --- |
 | `D_80136764` | `0x80136764` |  | 1 | 0 | 4 bytes | 1: [pauseMenuFrame](../src/ui/menu/pauseMenuFrame.c "[[pauseMenuFrame]]") |
-| `D_801366E8` | `0x801366E8` |  | 1 | 0 | 4 bytes | 1: [drawAnimatedTitle](../src/ui/menu/drawAnimatedTitle.c "[[drawAnimatedTitle]]") |
+| `mainMenuPage` | `0x801366E8` |  | 1 | 0 | 4 bytes | 1: [drawAnimatedTitle](../src/ui/menu/drawAnimatedTitle.c "[[drawAnimatedTitle]]") |
 
 ```c
 class D_80136764: vtable at 0x80136764, 1 virtual functions from +0x8
@@ -23,7 +23,7 @@ virtual functions (slot: offset in the vtable, function; a virtual call loads vt
 ```
 
 ```c
-class D_801366E8: vtable at 0x801366E8, 1 virtual functions from +0x8
+class mainMenuPage: vtable at 0x801366E8, 1 virtual functions from +0x8
 size: at least 0x4 bytes (the furthest field its functions touch)
 
 fields (offset: type, the functions that use it):
@@ -70,7 +70,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_viContexts` | 12 | 52 bytes | 0 | 10: [gl\_viMgrMain](../src/libultra/sched/gl_viMgrMain.c "[[gl_viMgrMain]]"), `osViSetEvent`, `osViSetMode`, `osViSwapBuffer`, `osViSetSpecialFeatures`, … |
 | `S_acsSpecialArgs` | 5 | 5 bytes | 0 | 10: [acsCmdRunLineSpecialOneArg](../src/acs/acsCmdRunLineSpecialOneArg.c "[[acsCmdRunLineSpecialOneArg]]"), [acsCmdRunLineSpecialTwoArgs](../src/acs/acsCmdRunLineSpecialTwoArgs.c "[[acsCmdRunLineSpecialTwoArgs]]"), [acsCmdRunLineSpecialStack](../src/acs/acsCmdRunLineSpecialStack.c "[[acsCmdRunLineSpecialStack]]"), [acsCmdLineSpecialFourArgs](../src/acs/acsCmdLineSpecialFourArgs.c "[[acsCmdLineSpecialFourArgs]]"), [acsCmdLineSpecialFiveArgs](../src/acs/acsCmdLineSpecialFiveArgs.c "[[acsCmdLineSpecialFiveArgs]]"), … |
 | `S_savedBlocks` | 7 | 204 bytes | 0 | 9: [packHubState](../src/save/packHubState.c "[[packHubState]]"), [loadHubState](../src/save/loadHubState.c "[[loadHubState]]"), [archiveMapState](../src/save/archiveMapState.c "[[archiveMapState]]"), [changeMap](../src/game/changeMap.c "[[changeMap]]"), [restoreMapState](../src/save/restoreMapState.c "[[restoreMapState]]"), … |
-| `S_menuOneOrTwoChoice` | 4 | 16 bytes | 0 | 9: [pollPadKeys](../src/input/pollPadKeys.c "[[pollPadKeys]]"), [updateScrollingViewports](../src/automap/updateScrollingViewports.c "[[updateScrollingViewports]]"), [buildTicCmd](../src/input/buildTicCmd.c "[[buildTicCmd]]"), [writeHubHeader](../src/save/writeHubHeader.c "[[writeHubHeader]]"), [readHubStateHeader](../src/save/readHubStateHeader.c "[[readHubStateHeader]]"), … |
+| `S_playerMoveMode` | 4 | 16 bytes | 0 | 9: [pollPadKeys](../src/input/pollPadKeys.c "[[pollPadKeys]]"), [updateScrollingViewports](../src/automap/updateScrollingViewports.c "[[updateScrollingViewports]]"), [buildTicCmd](../src/input/buildTicCmd.c "[[buildTicCmd]]"), [writeHubHeader](../src/save/writeHubHeader.c "[[writeHubHeader]]"), [readHubStateHeader](../src/save/readHubStateHeader.c "[[readHubStateHeader]]"), … |
 | `S_sorcSelectAttack_arg0` | 17 | 148 bytes | 0 | 8: [sorcBallThink](../src/mobj/boss/sorcBallThink.c "[[sorcBallThink]]"), [sorcSelectAttack](../src/mobj/boss/sorcSelectAttack.c "[[sorcSelectAttack]]"), [sorcBallAccelerate](../src/mobj/boss/sorcBallAccelerate.c "[[sorcBallAccelerate]]"), [sorcBallDecelerate](../src/mobj/boss/sorcBallDecelerate.c "[[sorcBallDecelerate]]"), [sorcBallSpin](../src/mobj/boss/sorcBallSpin.c "[[sorcBallSpin]]"), … |
 | `S_musicVoices` | 9 | 28 bytes | 0 | 8: [musicPlayerInit](../src/audio/music/musicPlayerInit.c "[[musicPlayerInit]]"), `alSynAllocVoice`, `alSynStopVoice`, `alSynStartVoice`, `alSynSetFXMix`, … |
 | `S_pathTrace` | 4 | 16 bytes | 0 | 8: [shootTraverse](../src/combat/shootTraverse.c "[[shootTraverse]]"), [pointOnDivlineSide](../src/map/pointOnDivlineSide.c "[[pointOnDivlineSide]]"), [interceptVector](../src/map/interceptVector.c "[[interceptVector]]"), [addLineIntercept](../src/map/addLineIntercept.c "[[addLineIntercept]]"), [addThingIntercept](../src/map/addThingIntercept.c "[[addThingIntercept]]"), … |
@@ -81,7 +81,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80000400` | 10 | 322 bytes | 3 | 7: [fadeFramebufferForever](../src/game/fadeFramebufferForever.c "[[fadeFramebufferForever]]"), [initFireIntro](../src/intro/initFireIntro.c "[[initFireIntro]]"), [introPrepareScreen](../src/intro/introPrepareScreen.c "[[introPrepareScreen]]"), [introFireReset](../src/intro/introFireReset.c "[[introFireReset]]"), [introRevealBands](../src/intro/introRevealBands.c "[[introRevealBands]]"), … |
 | `S_zoneAllocBlock_arg0` | 10 | 40 bytes | 0 | 7: [zoneFree](../src/zone/zoneFree.c "[[zoneFree]]"), [zoneAllocBlock](../src/zone/zoneAllocBlock.c "[[zoneAllocBlock]]"), [zoneResetRover](../src/zone/zoneResetRover.c "[[zoneResetRover]]"), [zoneFreeTags](../src/zone/zoneFreeTags.c "[[zoneFreeTags]]"), [zoneSecondaryFreeBytes](../src/zone/zoneSecondaryFreeBytes.c "[[zoneSecondaryFreeBytes]]"), … |
 | `S_stateTable` | 7 | 16 bytes | 0 | 7: [setMobjState](../src/mobj/setMobjState.c "[[setMobjState]]"), [setMobjStateNoAction](../src/mobj/setMobjStateNoAction.c "[[setMobjStateNoAction]]"), [spawnMobj](../src/mobj/spawnMobj.c "[[spawnMobj]]"), [setPsprite](../src/player/weapon/setPsprite.c "[[setPsprite]]"), [setPspriteState](../src/player/weapon/setPspriteState.c "[[setPspriteState]]"), … |
-| `S_D_801366E8` | 6 | 24 bytes | 0 | 7: [drawMenuAndPakStatus](../src/ui/menu/drawMenuAndPakStatus.c "[[drawMenuAndPakStatus]]"), [drawClassSelectPreview](../src/ui/menu/drawClassSelectPreview.c "[[drawClassSelectPreview]]"), [checkCheatEntry](../src/ui/menu/checkCheatEntry.c "[[checkCheatEntry]]"), [menuResponder](../src/ui/menu/menuResponder.c "[[menuResponder]]"), [openMenu](../src/ui/menu/openMenu.c "[[openMenu]]"), … |
+| `S_mainMenuPage` | 6 | 24 bytes | 0 | 7: [drawMenuAndPakStatus](../src/ui/menu/drawMenuAndPakStatus.c "[[drawMenuAndPakStatus]]"), [drawClassSelectPreview](../src/ui/menu/drawClassSelectPreview.c "[[drawClassSelectPreview]]"), [checkCheatEntry](../src/ui/menu/checkCheatEntry.c "[[checkCheatEntry]]"), [menuResponder](../src/ui/menu/menuResponder.c "[[menuResponder]]"), [openMenu](../src/ui/menu/openMenu.c "[[openMenu]]"), … |
 | `S_sbarHidden` | 4 | 8 bytes | 0 | 7: [buildTicCmd](../src/input/buildTicCmd.c "[[buildTicCmd]]"), [inventoryResponder](../src/input/inventoryResponder.c "[[inventoryResponder]]"), [gameTicker](../src/game/gameTicker.c "[[gameTicker]]"), [drawStatusBar](../src/ui/statusbar/drawStatusBar.c "[[drawStatusBar]]"), [drawPowerTimers](../src/ui/statusbar/drawPowerTimers.c "[[drawPowerTimers]]"), … |
 | `S_killMobj_arg1` | 23 | 143 bytes | 0 | 6: [killMobj](../src/mobj/killMobj.c "[[killMobj]]"), [chargeKnockback](../src/mobj/chargeKnockback.c "[[chargeKnockback]]"), [morphPlayer](../src/player/morphPlayer.c "[[morphPlayer]]"), [P\_DamageMobj](../src/mobj/P_DamageMobj.c "[[P_DamageMobj]]"), [applyPlayerDamage](../src/player/applyPlayerDamage.c "[[applyPlayerDamage]]"), … |
 | `S_activeSequences_0` | 9 | 36 bytes | 0 | 6: [startSequence](../src/audio/sfx/startSequence.c "[[startSequence]]"), [stopSequence](../src/audio/sfx/stopSequence.c "[[stopSequence]]"), [updateActiveSequences](../src/audio/sfx/updateActiveSequences.c "[[updateActiveSequences]]"), [stopAllSequences](../src/audio/sfx/stopAllSequences.c "[[stopAllSequences]]"), [setSequenceNodeState](../src/audio/sfx/setSequenceNodeState.c "[[setSequenceNodeState]]"), … |
@@ -113,8 +113,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S___osInsertTimer_arg0` | 8 | 32 bytes | 0 | 4: `__osTimerServicesInit`, `__osTimerInterrupt`, `__osInsertTimer`, `osSetTimer` |
 | `S_gTriBatches` | 8 | 20 bytes | 0 | 4: [resetTriBatches](../src/gfx/dl/resetTriBatches.c "[[resetTriBatches]]"), [gfxBeginTriBatch](../src/gfx/dl/gfxBeginTriBatch.c "[[gfxBeginTriBatch]]"), [gfxAddTri](../src/gfx/dl/gfxAddTri.c "[[gfxAddTri]]"), [gfxFlushTriBatches](../src/gfx/dl/gfxFlushTriBatches.c "[[gfxFlushTriBatches]]") |
 | `S__saveBuffer_arg0` | 6 | 37 bytes | 0 | 4: `_saveBuffer`, `_loadBuffer`, `_loadOutputBuffer`, `alFxPull` |
-| `S_prnt` | 4 | 1,528 bytes | 0 | 4: [lzhufStartHuff](../src/lzhuf/lzhufStartHuff.c "[[lzhufStartHuff]]"), [rebuildHuffmanTree](../src/lzhuf/rebuildHuffmanTree.c "[[rebuildHuffmanTree]]"), [updateHuffmanModel](../src/lzhuf/updateHuffmanModel.c "[[updateHuffmanModel]]"), [lzhufEncodeChar](../src/lzhuf/lzhufEncodeChar.c "[[lzhufEncodeChar]]") |
-| `S_D_8006B760` | 4 | 20 bytes | 0 | 4: [musicPlayerInit](../src/audio/music/musicPlayerInit.c "[[musicPlayerInit]]"), `alAudioFrame`, `alSynAddPlayer`, `alSynRemovePlayer` |
+| `S_lzhufParent` | 4 | 1,528 bytes | 0 | 4: [lzhufStartHuff](../src/lzhuf/lzhufStartHuff.c "[[lzhufStartHuff]]"), [rebuildHuffmanTree](../src/lzhuf/rebuildHuffmanTree.c "[[rebuildHuffmanTree]]"), [updateHuffmanModel](../src/lzhuf/updateHuffmanModel.c "[[updateHuffmanModel]]"), [lzhufEncodeChar](../src/lzhuf/lzhufEncodeChar.c "[[lzhufEncodeChar]]") |
+| `S_sMusicPlayerState` | 4 | 20 bytes | 0 | 4: [musicPlayerInit](../src/audio/music/musicPlayerInit.c "[[musicPlayerInit]]"), `alAudioFrame`, `alSynAddPlayer`, `alSynRemovePlayer` |
 | `S_hitSlideLine_arg0` | 4 | 48 bytes | 0 | 4: [hitSlideLine](../src/mobj/move/hitSlideLine.c "[[hitSlideLine]]"), [slideTraverse](../src/mobj/move/slideTraverse.c "[[slideTraverse]]"), [slideFindBestLine](../src/mobj/move/slideFindBestLine.c "[[slideFindBestLine]]"), [slideAlongWall](../src/mobj/move/slideAlongWall.c "[[slideAlongWall]]") |
 | `S_activateLine_arg0` | 4 | 52 bytes | 0 | 4: [activateLine](../src/map/specials/activateLine.c "[[activateLine]]"), [updateButtons](../src/map/specials/updateButtons.c "[[updateButtons]]"), [startButton](../src/map/specials/startButton.c "[[startButton]]"), [changeSwitchTexture](../src/map/specials/changeSwitchTexture.c "[[changeSwitchTexture]]") |
 | `S_solidSegs` | 4 | 16 bytes | 0 | 4: [clipSolidRange](../src/render/clipSolidRange.c "[[clipSolidRange]]"), [clipPassRange](../src/render/clipPassRange.c "[[clipPassRange]]"), [clearClipSegs](../src/render/clearClipSegs.c "[[clearClipSegs]]"), [bspCheckBBox](../src/render/bspCheckBBox.c "[[bspCheckBBox]]") |
@@ -148,7 +148,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_contPadData` | 4 | 5 bytes | 0 | 3: [readControllerInputs](../src/input/readControllerInputs.c "[[readControllerInputs]]"), [pollPadKeys](../src/input/pollPadKeys.c "[[pollPadKeys]]"), [updateScrollingViewports](../src/automap/updateScrollingViewports.c "[[updateScrollingViewports]]") |
 | `S_menuActivateCooldown` | 4 | 8 bytes | 0 | 3: [pollPadKeys](../src/input/pollPadKeys.c "[[pollPadKeys]]"), [menuResponder](../src/ui/menu/menuResponder.c "[[menuResponder]]"), [initRenderState](../src/render/initRenderState.c "[[initRenderState]]") |
 | `S_pointInSubsector_ret` | 4 | 12 bytes | 0 | 3: [loadSubsectors](../src/map/loadSubsectors.c "[[loadSubsectors]]"), [initSectorLinks](../src/map/initSectorLinks.c "[[initSectorLinks]]"), [addSubsectorSegs](../src/render/addSubsectorSegs.c "[[addSubsectorSegs]]") |
-| `S_blockmapLines_0` | 4 | 8 bytes | 0 | 3: [loadBlockmap](../src/map/loadBlockmap.c "[[loadBlockmap]]"), [blockLinesIterator](../src/map/blockLinesIterator.c "[[blockLinesIterator]]"), [addBlockLineIntercepts](../src/map/trace/addBlockLineIntercepts.c "[[addBlockLineIntercepts]]") |
+| `S_blockmapData_0` | 4 | 8 bytes | 0 | 3: [loadBlockmap](../src/map/loadBlockmap.c "[[loadBlockmap]]"), [blockLinesIterator](../src/map/blockLinesIterator.c "[[blockLinesIterator]]"), [addBlockLineIntercepts](../src/map/trace/addBlockLineIntercepts.c "[[addBlockLineIntercepts]]") |
 | `S_corpseQueue` | 4 | 16 bytes | 0 | 3: [queueCorpse](../src/mobj/queueCorpse.c "[[queueCorpse]]"), [removeMobjFromCorpseQueue](../src/mobj/removeMobjFromCorpseQueue.c "[[removeMobjFromCorpseQueue]]"), [isQueuedCorpse](../src/mobj/isQueuedCorpse.c "[[isQueuedCorpse]]") |
 | `S_killMobj_arg0` | 4 | 132 bytes | 0 | 3: [killMobj](../src/mobj/killMobj.c "[[killMobj]]"), [P\_DamageMobj](../src/mobj/P_DamageMobj.c "[[P_DamageMobj]]"), [applyPlayerDamage](../src/player/applyPlayerDamage.c "[[applyPlayerDamage]]") |
 | `S_type1750` | 3 | 6 bytes | 0 | 3: [loadFloorTerrain](../src/map/loadFloorTerrain.c "[[loadFloorTerrain]]"), [drawSkyLayer](../src/render/world/drawSkyLayer.c "[[drawSkyLayer]]"), [drawFlatTriangles](../src/render/world/drawFlatTriangles.c "[[drawFlatTriangles]]") |
@@ -167,7 +167,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_thingHeightClip_arg0` | 12 | 134 bytes | 0 | 2: [thingHeightClip](../src/mobj/move/thingHeightClip.c "[[thingHeightClip]]"), [crushThing](../src/map/crushThing.c "[[crushThing]]") |
 | `S_demoPtr_0` | 11 | 11 bytes | 0 | 2: [readDemoCmd](../src/game/readDemoCmd.c "[[readDemoCmd]]"), [playDemo](../src/game/playDemo.c "[[playDemo]]") |
 | `S_mobjLook_arg0` | 11 | 141 bytes | 0 | 2: [mobjLook](../src/mobj/monster/mobjLook.c "[[mobjLook]]"), [iceGuyLook](../src/mobj/monster/iceGuyLook.c "[[iceGuyLook]]") |
-| `S_mapInfo` | 11 | 64 bytes | 0 | 2: [getMapCluster](../src/map/getMapCluster.c "[[getMapCluster]]"), [initMapInfo](../src/map/initMapInfo.c "[[initMapInfo]]") |
+| `S_mapInfoEntries` | 11 | 64 bytes | 0 | 2: [getMapCluster](../src/map/getMapCluster.c "[[getMapCluster]]"), [initMapInfo](../src/map/initMapInfo.c "[[initMapInfo]]") |
 | `S_D_8013DC24` | 10 | 1,076 bytes | 0 | 2: [latchPlayerButtons](../src/intermission/latchPlayerButtons.c "[[latchPlayerButtons]]"), [loadHubState](../src/save/loadHubState.c "[[loadHubState]]") |
 | `S_spawnParentedMobjs_arg0` | 10 | 148 bytes | 0 | 2: [spawnParentedMobjs](../src/mobj/boss/spawnParentedMobjs.c "[[spawnParentedMobjs]]"), [initParentedMobjArgs](../src/mobj/monster/initParentedMobjArgs.c "[[initParentedMobjArgs]]") |
 | `S_spawnPlayerMissile_ret` | 10 | 132 bytes | 0 | 2: [spawnPlayerMissile](../src/mobj/missile/spawnPlayerMissile.c "[[spawnPlayerMissile]]"), [spawnStraightMissile](../src/mobj/missile/spawnStraightMissile.c "[[spawnStraightMissile]]") |
@@ -184,7 +184,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_actionStompContacts_arg0` | 7 | 145 bytes | 0 | 2: [pitStompThing](../src/mobj/move/pitStompThing.c "[[pitStompThing]]"), [stompContactedThings](../src/mobj/move/stompContactedThings.c "[[stompContactedThings]]") |
 | `S_thinkerTypes` | 7 | 24 bytes | 0 | 2: [archiveThinkers](../src/save/archiveThinkers.c "[[archiveThinkers]]"), [restoreThinkers](../src/save/restoreThinkers.c "[[restoreThinkers]]") |
 | `S_drawPatchTiled_arg2` | 7 | 14 bytes | 0 | 2: [drawPatchTiled](../src/gfx/drawPatchTiled.c "[[drawPatchTiled]]"), [introBlockInit](../src/intro/introBlockInit.c "[[introBlockInit]]") |
-| `S_anims` | 6 | 12 bytes | 0 | 2: [updateSpecials](../src/map/updateSpecials.c "[[updateSpecials]]"), [initAnimDefs](../src/map/initAnimDefs.c "[[initAnimDefs]]") |
+| `S_animDefs` | 6 | 12 bytes | 0 | 2: [updateSpecials](../src/map/updateSpecials.c "[[updateSpecials]]"), [initAnimDefs](../src/map/initAnimDefs.c "[[initAnimDefs]]") |
 | `S_setIceChunkTics_arg0` | 6 | 128 bytes | 0 | 2: [setIceChunkTics](../src/mobj/monster/setIceChunkTics.c "[[setIceChunkTics]]"), [shatterFrozenActor](../src/mobj/monster/shatterFrozenActor.c "[[shatterFrozenActor]]") |
 | `S_roughTargetSearch_arg0` | 6 | 132 bytes | 0 | 2: [roughTargetSearch](../src/mobj/monster/roughTargetSearch.c "[[roughTargetSearch]]"), [findNearbyTarget](../src/mobj/monster/findNearbyTarget.c "[[findNearbyTarget]]") |
 | `S_spawnPlayerMissile_arg0` | 6 | 108 bytes | 0 | 2: [spawnPlayerMissile](../src/mobj/missile/spawnPlayerMissile.c "[[spawnPlayerMissile]]"), [spawnStraightMissile](../src/mobj/missile/spawnStraightMissile.c "[[spawnStraightMissile]]") |
@@ -225,7 +225,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_polyPushMobj_arg2_24` | 2 | 8 bytes | 0 | 2: [movePolyobj](../src/map/polyobj/movePolyobj.c "[[movePolyobj]]"), [rotatePolyobj](../src/map/polyobj/rotatePolyobj.c "[[rotatePolyobj]]") |
 | `S_polyPushMobj_arg2_20` | 2 | 8 bytes | 0 | 2: [rotatePolyobj](../src/map/polyobj/rotatePolyobj.c "[[rotatePolyobj]]"), [setPolyobjOrigin](../src/map/polyobj/setPolyobjOrigin.c "[[setPolyobjOrigin]]") |
 | `S_sequenceTable` | 2 | 40 bytes | 0 | 2: [startSequence](../src/audio/sfx/startSequence.c "[[startSequence]]"), [loadSequenceScript](../src/audio/music/loadSequenceScript.c "[[loadSequenceScript]]") |
-| `S_D_80132228` | 2 | 8 bytes | 0 | 2: [archiveMobjFields](../src/save/archiveMobjFields.c "[[archiveMobjFields]]"), [unarchiveMobjs](../src/save/unarchiveMobjs.c "[[unarchiveMobjs]]") |
+| `S_mobjArchiveFieldRuns` | 2 | 8 bytes | 0 | 2: [archiveMobjFields](../src/save/archiveMobjFields.c "[[archiveMobjFields]]"), [unarchiveMobjs](../src/save/unarchiveMobjs.c "[[unarchiveMobjs]]") |
 | `S_writeHubHeader_arg0` | 26 | 641 bytes | 0 | 1: [writeHubHeader](../src/save/writeHubHeader.c "[[writeHubHeader]]") |
 | `S_readHubStateHeader_arg0` | 26 | 641 bytes | 0 | 1: [readHubStateHeader](../src/save/readHubStateHeader.c "[[readHubStateHeader]]") |
 | `S_alEnvmixerPull_arg0` | 19 | 68 bytes | 0 | 1: `alEnvmixerPull` |
@@ -310,7 +310,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_musicChannelStartSfx_arg0` | 6 | 248 bytes | 0 | 1: [musicChannelStartSfx](../src/audio/music/musicChannelStartSfx.c "[[musicChannelStartSfx]]") |
 | `S_osCreateMesgQueue_arg0` | 6 | 24 bytes | 0 | 1: `osCreateMesgQueue` |
 | `S_pfsBuildCrossLinkMap_arg1` | 6 | 261 bytes | 0 | 1: [pfsBuildCrossLinkMap](../src/libultra/pfs/pfsBuildCrossLinkMap.c "[[pfsBuildCrossLinkMap]]") |
-| `S_D_800CF060` | 6 | 288 bytes | 0 | 1: `exceptionVectorStub` |
+| `S_gExceptionSaveArea` | 6 | 288 bytes | 0 | 1: `exceptionVectorStub` |
 | `S___osIdCheckSum_arg0` | 6 | 12 bytes | 0 | 1: [\_\_osIdCheckSum](../src/libultra/pfs/__osIdCheckSum.c "[[__osIdCheckSum]]") |
 | `S___osRepairPackId_arg1` | 6 | 28 bytes | 0 | 1: [\_\_osRepairPackId](../src/libultra/pfs/__osRepairPackId.c "[[__osRepairPackId]]") |
 | `S___osPfsRWInode_arg0` | 6 | 102 bytes | 0 | 1: [\_\_osPfsRWInode](../src/libultra/pfs/__osPfsRWInode.c "[[__osPfsRWInode]]") |
@@ -403,14 +403,14 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_sndChanReadParams_arg0` | 4 | 135 bytes | 0 | 1: [sndChanReadParams](../src/audio/music/sndChanReadParams.c "[[sndChanReadParams]]") |
 | `S_sfxReadChannelBytes_arg0` | 4 | 135 bytes | 0 | 1: [sfxReadChannelBytes](../src/audio/music/sfxReadChannelBytes.c "[[sfxReadChannelBytes]]") |
 | `S_sfxReadChannelBytesB_arg0` | 4 | 147 bytes | 0 | 1: [sfxReadChannelBytesB](../src/audio/music/sfxReadChannelBytesB.c "[[sfxReadChannelBytesB]]") |
-| `S_D_8006B750` | 4 | 16 bytes | 0 | 1: `alHeapInit` |
+| `S_sAudioHeapDesc` | 4 | 16 bytes | 0 | 1: `alHeapInit` |
 | `S_osContGetReadData_arg0` | 4 | 5 bytes | 0 | 1: `osContGetReadData` |
 | `S_guScaleF_arg0` | 4 | 64 bytes | 0 | 1: `guScaleF` |
 | `S_type913` | 4 | 20 bytes | 0 | 1: `alSynAllocVoice` |
 | `S_type940` | 4 | 16 bytes | 0 | 1: `alSynSetFXMix` |
 | `S_type945` | 4 | 16 bytes | 0 | 1: `alSynSetPan` |
 | `S_type957` | 4 | 16 bytes | 0 | 1: `alSynSetPitch` |
-| `S_D_80069CE0` | 4 | 40 bytes | 0 | 1: [fsin](../src/libultra/fsin.c "[[fsin]]") |
+| `S_sFsinTaylorCoeffs` | 4 | 40 bytes | 0 | 1: [fsin](../src/libultra/fsin.c "[[fsin]]") |
 | `S_guMtxIdentF_arg0` | 4 | 16 bytes | 0 | 1: `guMtxIdentF` |
 | `S_sinSeriesCoeffs` | 4 | 40 bytes | 0 | 1: [cosFloat](../src/libm/cosFloat.c "[[cosFloat]]") |
 | `S_guMtxCatF_arg1` | 4 | 48 bytes | 0 | 1: `guMtxCatF` |
@@ -419,7 +419,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type1462` | 4 | 16 bytes | 0 | 1: `_loadOutputBuffer` |
 | `S_lldiv_arg0` | 4 | 16 bytes | 0 | 1: `lldiv` |
 | `S_drawAutomapMarker_arg0` | 4 | 20 bytes | 0 | 1: [drawAutomapMarker](../src/automap/drawAutomapMarker.c "[[drawAutomapMarker]]") |
-| `S_D_80120EB8` | 4 | 16 bytes | 0 | 1: [loadSideDefs](../src/map/loadSideDefs.c "[[loadSideDefs]]") |
+| `S_gSideDefTabInit` | 4 | 16 bytes | 0 | 1: [loadSideDefs](../src/map/loadSideDefs.c "[[loadSideDefs]]") |
 | `S_spawnDeathDebris_arg0` | 4 | 144 bytes | 0 | 1: [spawnDeathDebris](../src/mobj/spawnDeathDebris.c "[[spawnDeathDebris]]") |
 | `S_type1881` | 4 | 80 bytes | 0 | 1: [spawnDeathDebris](../src/mobj/spawnDeathDebris.c "[[spawnDeathDebris]]") |
 | `S_maybeSpawnMidHeightFx_arg0` | 4 | 64 bytes | 0 | 1: [maybeSpawnMidHeightFx](../src/mobj/maybeSpawnMidHeightFx.c "[[maybeSpawnMidHeightFx]]") |
@@ -842,7 +842,7 @@ typedef struct S_spawnProjectilesByTid_arg0 {
 
 ```c
 typedef struct S_audioSynthState {
-    /* 0x00 */ struct S_D_8006B760 *unk_00; /* 5 functions */
+    /* 0x00 */ struct S_sMusicPlayerState *unk_00; /* 5 functions */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
@@ -1271,12 +1271,12 @@ typedef struct S_savedBlocks {
 ```
 
 ```c
-typedef struct S_menuOneOrTwoChoice {
+typedef struct S_playerMoveMode {
     /* 0x00 */ s32 unk_00; /* 9 functions */
     /* 0x04 */ s32 unk_04; /* 3 functions */
     /* 0x08 */ s32 unk_08; /* 3 functions */
     /* 0x0C */ s32 unk_0C; /* 3 functions */
-} S_menuOneOrTwoChoice; /* at least 0x10 bytes */
+} S_playerMoveMode; /* at least 0x10 bytes */
 ```
 
 ```c
@@ -1457,14 +1457,14 @@ typedef struct S_stateTable {
 ```
 
 ```c
-typedef struct S_D_801366E8 {
+typedef struct S_mainMenuPage {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 3 functions */
-    /* 0x10 */ struct S_D_801366E8_10 *unk_10; /* 3 functions */
+    /* 0x10 */ struct S_mainMenuPage_10 *unk_10; /* 3 functions */
     /* 0x14 */ s32 unk_14; /* 3 functions */
-} S_D_801366E8; /* at least 0x18 bytes */
+} S_mainMenuPage; /* at least 0x18 bytes */
 ```
 
 ```c
@@ -1980,23 +1980,23 @@ typedef struct S__saveBuffer_arg0 {
 ```
 
 ```c
-typedef struct S_prnt {
+typedef struct S_lzhufParent {
     /* 0x00 */ s16 unk_00; /* 4 functions */
     /* 0x02 */ s16 unk_02; /* 3 functions */
     /* 0x04 */ u8 unk_04[0x5F0];
     /* 0x5F4 */ s16 unk_5F4; /* 1 function */
     /* 0x5F6 */ s16 unk_5F6; /* 3 functions */
-} S_prnt; /* at least 0x5F8 bytes */
+} S_lzhufParent; /* at least 0x5F8 bytes */
 ```
 
 ```c
-typedef struct S_D_8006B760 {
-    /* 0x00 */ struct S_D_8006B760 *unk_00; /* 4 functions */
-    /* 0x04 */ struct S_D_8006B760 *unk_04; /* 1 function */
+typedef struct S_sMusicPlayerState {
+    /* 0x00 */ struct S_sMusicPlayerState *unk_00; /* 4 functions */
+    /* 0x04 */ struct S_sMusicPlayerState *unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 2 functions */
     /* 0x0C */ u8 unk_0C[0x4];
     /* 0x10 */ s32 unk_10; /* 2 functions */
-} S_D_8006B760; /* at least 0x14 bytes */
+} S_sMusicPlayerState; /* at least 0x14 bytes */
 ```
 
 ```c
@@ -2447,12 +2447,12 @@ typedef struct S_pointInSubsector_ret {
 ```
 
 ```c
-typedef struct S_blockmapLines_0 {
+typedef struct S_blockmapData_0 {
     /* 0x00 */ s16 unk_00; /* 3 functions */
     /* 0x02 */ s16 unk_02; /* 3 functions */
     /* 0x04 */ s16 unk_04; /* 1 function */
     /* 0x06 */ s16 unk_06; /* 1 function */
-} S_blockmapLines_0; /* at least 0x8 bytes */
+} S_blockmapData_0; /* at least 0x8 bytes */
 ```
 
 ```c
@@ -2721,7 +2721,7 @@ typedef struct S_mobjLook_arg0 {
 ```
 
 ```c
-typedef struct S_mapInfo {
+typedef struct S_mapInfoEntries {
     /* 0x00 */ s16 unk_00; /* 2 functions */
     /* 0x02 */ s16 unk_02; /* 1 function */
     /* 0x04 */ s16 unk_04; /* 1 function */
@@ -2735,7 +2735,7 @@ typedef struct S_mapInfo {
     /* 0x36 */ s16 unk_36; /* 1 function */
     /* 0x38 */ s32 unk_38; /* 1 function */
     /* 0x3C */ s32 unk_3C; /* 1 function */
-} S_mapInfo; /* at least 0x40 bytes */
+} S_mapInfoEntries; /* at least 0x40 bytes */
 ```
 
 ```c
@@ -3012,14 +3012,14 @@ typedef struct S_drawPatchTiled_arg2 {
 ```
 
 ```c
-typedef struct S_anims {
+typedef struct S_animDefs {
     /* 0x00 */ s16 unk_00; /* 2 functions */
     /* 0x02 */ s16 unk_02; /* 2 functions */
     /* 0x04 */ s16 unk_04; /* 2 functions */
     /* 0x06 */ s16 unk_06; /* 2 functions */
     /* 0x08 */ s16 unk_08; /* 2 functions */
     /* 0x0A */ s16 unk_0A; /* 2 functions */
-} S_anims; /* at least 0xC bytes */
+} S_animDefs; /* at least 0xC bytes */
 ```
 
 ```c
@@ -3433,10 +3433,10 @@ typedef struct S_sequenceTable {
 ```
 
 ```c
-typedef struct S_D_80132228 {
+typedef struct S_mobjArchiveFieldRuns {
     /* 0x00 */ s32 unk_00; /* 2 functions */
     /* 0x04 */ s32 unk_04; /* 2 functions */
-} S_D_80132228; /* at least 0x8 bytes */
+} S_mobjArchiveFieldRuns; /* at least 0x8 bytes */
 ```
 
 ```c
@@ -4899,7 +4899,7 @@ typedef struct S_pfsBuildCrossLinkMap_arg1 {
 ```
 
 ```c
-typedef struct S_D_800CF060 {
+typedef struct S_gExceptionSaveArea {
     /* 0x00 */ u8 unk_00[0x18];
     /* 0x18 */ s32 unk_18; /* 1 function */
     /* 0x1C */ u8 unk_1C[0x4];
@@ -4910,7 +4910,7 @@ typedef struct S_D_800CF060 {
     /* 0x68 */ u64 unk_68; /* 1 function */
     /* 0x70 */ u8 unk_70[0xA8];
     /* 0x118 */ u64 unk_118; /* 1 function */
-} S_D_800CF060; /* at least 0x120 bytes */
+} S_gExceptionSaveArea; /* at least 0x120 bytes */
 ```
 
 ```c
@@ -6111,12 +6111,12 @@ typedef struct S_sfxReadChannelBytesB_arg0 {
 ```
 
 ```c
-typedef struct S_D_8006B750 {
+typedef struct S_sAudioHeapDesc {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_D_8006B750; /* at least 0x10 bytes */
+} S_sAudioHeapDesc; /* at least 0x10 bytes */
 ```
 
 ```c
@@ -6182,13 +6182,13 @@ typedef struct S_type957 {
 ```
 
 ```c
-typedef struct S_D_80069CE0 {
+typedef struct S_sFsinTaylorCoeffs {
     /* 0x00 */ u8 unk_00[0x8];
     /* 0x08 */ f64 unk_08; /* 1 function */
     /* 0x10 */ f64 unk_10; /* 1 function */
     /* 0x18 */ f64 unk_18; /* 1 function */
     /* 0x20 */ f64 unk_20; /* 1 function */
-} S_D_80069CE0; /* at least 0x28 bytes */
+} S_sFsinTaylorCoeffs; /* at least 0x28 bytes */
 ```
 
 ```c
@@ -6269,12 +6269,12 @@ typedef struct S_drawAutomapMarker_arg0 {
 ```
 
 ```c
-typedef struct S_D_80120EB8 {
+typedef struct S_gSideDefTabInit {
     /* 0x00 */ s32 unk_00; /* 1 function */
     /* 0x04 */ s32 unk_04; /* 1 function */
     /* 0x08 */ s32 unk_08; /* 1 function */
     /* 0x0C */ s32 unk_0C; /* 1 function */
-} S_D_80120EB8; /* at least 0x10 bytes */
+} S_gSideDefTabInit; /* at least 0x10 bytes */
 ```
 
 ```c
