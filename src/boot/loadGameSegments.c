@@ -13,7 +13,7 @@ extern char D_7B31F0[];
 extern s32 *lumpReadPtr;
 extern u8 lzhufInputChunk[];
 extern char gTriBatches[];
-extern char rspYieldData[];
+extern char rspYieldBuf[];
 extern char D_803D1A80[];
 extern char D_803D1F70[];
 extern s32 resetTriBatches;
@@ -33,7 +33,7 @@ extern s32 playIntroSequence;
     lzhufRefillInput();
     sp24 = *(s32 *) lzhufInputChunk;
     lzhufDecode(0, &resetTriBatches, sp24);
-    clearMemory(gTriBatches, 0, rspYieldData - (s32) &gTriBatches);
+    clearMemory(gTriBatches, 0, rspYieldBuf - (s32) &gTriBatches);
     dmaRomToRam(D_20FF0, &playIntroSequence, musBankRomStart - (s32) &D_20FF0);
     clearMemory(D_803D1A80, 0, D_803D1F70 - (s32) &D_803D1A80);
 }

@@ -158,9 +158,9 @@ extern u8 pRandomTable[];
 extern s32 rndIndex;
 void startSound(hx_mobj_t *, s32);
 extern s16 puffType;
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 hx_mobj_t *spawnMobj(hx_fixed_t, hx_fixed_t, hx_fixed_t, s16);
-/* Spawns a puff effect at (x, y, z) with a random vertical jitter, plays a hit or attack sound, sets upward momentum for the puff type, and remembers it as lastPuff. */ void spawnPuff(hx_fixed_t x, hx_fixed_t y, hx_fixed_t z)
+/* Spawns a puff effect at (x, y, z) with a random vertical jitter, plays a hit or attack sound, sets upward momentum for the puff type, and remembers it as lastPuffMobj. */ void spawnPuff(hx_fixed_t x, hx_fixed_t y, hx_fixed_t z)
 {
  hx_mobj_t *puff;
  z += (((pRandomTable[(++rndIndex) & 0xff])-(pRandomTable[(++rndIndex) & 0xff]))<<10);
@@ -185,6 +185,6 @@ hx_mobj_t *spawnMobj(hx_fixed_t, hx_fixed_t, hx_fixed_t, s16);
   default:
    break;
  }
- lastPuff = puff;
+ lastPuffMobj = puff;
 }
 

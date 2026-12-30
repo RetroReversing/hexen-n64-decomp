@@ -3,7 +3,7 @@
 extern s32 prevMap;
 void loadViewportLayout(void);
 extern u8 mapViewRampFlags[], D_80144BF4;
-extern s16 D_801318B6[], D_80144960, D_80144964, D_80144968, D_8014496A;
+extern s16 viewportLayoutValue5Table[], D_80144960, D_80144964, D_80144968, D_8014496A;
 extern s32 D_80141A80, D_8014496C, viewportLayout;
 
 /* Picks the viewport layout for the current map, grows the status-bar height while the view is opening, then refreshes the layout. */
@@ -14,7 +14,7 @@ extern s32 D_80141A80, D_8014496C, viewportLayout;
   viewportLayout++;
   loadViewportLayout();
   viewportLayout--;
-  D_8014496A = D_801318B6[viewportLayout];
+  D_8014496A = viewportLayoutValue5Table[viewportLayout];
  }
  else
  {

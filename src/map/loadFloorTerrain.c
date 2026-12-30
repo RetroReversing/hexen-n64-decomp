@@ -6,7 +6,7 @@ extern s32 numTaggedLines, numLines;
 void *zMalloc(s32, s32, void *);
 extern s32 prevMap;
 extern s32 numSides, numNodes, numSectors, numSubsectors, numLines;
-extern s16 *blockmapLines, *blockmapOffsets, *terrainCounts, **terrainRecords;
+extern s16 *blockmapData, *blockmapOffsets, *terrainCounts, **terrainRecords;
 extern s32 floorLumpNum, prevMap;
 extern char D_801387B0[], D_801387CC[], D_801387D4[];
 void *zMalloc(s32, s32, void *);

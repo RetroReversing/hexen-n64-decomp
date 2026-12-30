@@ -2,7 +2,7 @@
 #line 1 "func.c"
 typedef struct { s32 maxVVoices, maxPVoices, maxUpdates, maxFXbusses; void *dmaproc; void *heap; s32 outputRate; u8 fxType; s32 *params; } ALSynConfig;
 typedef struct { s32 outputRate, framesPerField, maxACMDSize; } amConfig;
-extern u8 rspOutputBufEnd[];
+extern u8 audioHeapArea[];
 extern s32 sMusicPlayerState[];
 void alHeapInit(void *, u8 *, s32);
 void audioMgrInit(ALSynConfig *, s32, amConfig *);
@@ -12,7 +12,7 @@ void musicPlayerInit(void *);
     ALSynConfig synConfig;
     amConfig mgrConfig;
 
-    alHeapInit(heapBase, rspOutputBufEnd, 0x2A780);
+    alHeapInit(heapBase, audioHeapArea, 0x2A780);
     synConfig.maxVVoices = 20;
     synConfig.maxPVoices = 20;
     synConfig.maxUpdates = 192;

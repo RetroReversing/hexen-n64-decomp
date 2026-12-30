@@ -31,7 +31,7 @@ void unsetThingPosition(mobj_t *thing);
 void setThingPosition(mobj_t *thing);
 int getFloorTerrainType(mobj_t *thing);
 extern int numSpecHit;
-extern line_t *specHit[];
+extern line_t *specHitLines[];
 int pointOnLineSide (fixed_t x, fixed_t y, line_t *line);
 boolean activateLine(line_t *ld, mobj_t *mo, int side, int activationType);
 extern mobj_t *tmThing;
@@ -150,7 +150,7 @@ boolean tryMove (mobj_t *thing, fixed_t x, fixed_t y)
 		{
 			numSpecHit--;
 			// see if the line was crossed
-			hitLine = specHit[numSpecHit];
+			hitLine = specHitLines[numSpecHit];
 			newSide = pointOnLineSide (thing->x, thing->y, hitLine);
 			oldSide = pointOnLineSide (oldX, oldY, hitLine);
 			if (newSide != oldSide)
@@ -189,7 +189,7 @@ pushline:
 		{
 			specIndex--;
 			// see if the line was crossed
-			hitLine = specHit[specIndex];
+			hitLine = specHitLines[specIndex];
 			newSide = pointOnLineSide (thing->x, thing->y, hitLine);
 			activateBlockingLine(hitLine, newSide, thing);
 		}

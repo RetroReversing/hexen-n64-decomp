@@ -166,8 +166,8 @@ extern s32 pakPortReady[], saveLoadStep, loadGameTimer, D_8014A668, D_8014A66C, 
 typedef struct { s32 type; char *text; void (*func)(s32); s32 option; s32 menu; } MI;
 typedef struct { s32 x, y; void (*draw)(void); s32 itemCount; MI *items; s32 oldItPos; } MN;
 typedef struct { s32 type, data1; } EV;
-extern s16 cheatEntryPending, menuActive, D_8014A650, soundTestActive, menuActivateCooldown[], cheatEntryBuffer[], cheatEntryCount;
-extern s32 attractTimer, messageActive, menuPlayerNum, prevMenuPlayerNum, itemOn, menuDepth, cheatLastInputTic;
+extern s16 cheatEntryPending, menuActive, D_8014A650, soundTestActive, menuActivateCooldown[], cheatInputBuffer[], cheatEntryCount;
+extern s32 attractTimer, messageActive, menuPlayerNum, prevMenuPlayerNum, itemOn, menuStackDepth, cheatLastInputTic;
 extern MN *currentMenu, *menuStack[], D_80136764, cheatEntryMenuB, cheatEntryMenuC;
 s32 messageResponder(s32);
 void openMenu(s32);
@@ -254,7 +254,7 @@ s32 menuResponder(EV *event) {
     case 12:
         if (menuItem->type == 3) {
             if (menuItem->func != ((void *)0)) menuItem->func(menuItem->option);
-            menuStack[menuDepth++] = currentMenu;
+            menuStack[menuStackDepth++] = currentMenu;
             menuSwitchTo(menuItem->menu);
         } else if (menuItem->func != ((void *)0)) {
             currentMenu->oldItPos = itemOn;
@@ -264,13 +264,13 @@ s32 menuResponder(EV *event) {
         startSound(0, 0x2B);
         return 1;
     case 7:
-        if (menuDepth == 0) {
+        if (menuStackDepth == 0) {
             closeMenu();
             return 1;
         }
         soundTestActive = 0;
         startSound(0, 0x2B);
-        menuSwitchByPointer(menuStack[--menuDepth]);
+        menuSwitchByPointer(menuStack[--menuStackDepth]);
         return 1;
     case 17:
         closeMenu();
@@ -281,7 +281,7 @@ s32 menuResponder(EV *event) {
     case 11:
         if (currentMenu != &D_80136764 && currentMenu != &cheatEntryMenuB && currentMenu != &cheatEntryMenuC) return 0;
         if (!D_8014A742) cheatEntryCount = 0;
-        cheatEntryBuffer[cheatEntryCount++] = menuAction;
+        cheatInputBuffer[cheatEntryCount++] = menuAction;
         cheatLastInputTic = getTicTime();
         cheatEntryPending = 1;
         return 1;

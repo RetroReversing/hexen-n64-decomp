@@ -22,7 +22,7 @@ extern f32 m2c_fbits;
 s32 clampMapNumber();                                /* extern */
 extern M2C_UNK D_8014994C;
 
-/* Returns a word from the current map's 0x40-byte mapInfo entry; loadLevelSong uses it as the song lump, where -1 means none. */ /* Returns the song lump for the current map: the first word of its 64-byte map info entry, after clamping the map number. */ s32 getMapSongLump(void) {
+/* Returns a word from the current map's 0x40-byte mapInfoEntries entry; loadLevelSong uses it as the song lump, where -1 means none. */ /* Returns the song lump for the current map: the first word of its 64-byte map info entry, after clamping the map number. */ s32 getMapSongLump(void) {
     return *((M2C_UNK *)((s8 *)&D_8014994C + (clampMapNumber() << 6)));
 }
 

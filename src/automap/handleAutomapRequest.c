@@ -2,7 +2,7 @@
 #line 1 "func.c"
 extern s32 consolePlayer, automapViewX, automapViewY, automapViewW, automapViewH, automapScrolling;
 extern s16 automapOn[4], D_80120E40, D_80120E44, automapRequest[4], automapPanHoldTimer[4], playerStickX[4], analogStickY[4], gameState, menuActive, demoplayback;
-extern s32 D_80120E18, amFullW, amFullH, automapLastMap, automapLastSub, automapOtherKeyFlag, automapMapKeyLatch, prevMap, episodeNum, viewportLayout, eventPlayer, eventKeyBase, playerMoveMode[4], pakPorts[4];
+extern s32 D_80120E18, automapFullWidth, automapFullHeight, automapLastMap, automapLastSub, automapOtherKeyFlag, automapMapKeyLatch, prevMap, episodeNum, viewportLayout, eventPlayer, eventKeyBase, playerMoveMode[4], pakPorts[4];
 extern player_t players[4];
 void amInitScale(void);
 void automapInitVariables(void);

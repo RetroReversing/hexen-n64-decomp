@@ -152,7 +152,7 @@ typedef union {
         long long int force_structure_alignment;
 } Gfx;
 extern Gfx *gDisplayListPos;
-extern s32 currentRenderMode, defaultRenderMode;
+extern s32 curRenderMode, defaultRenderMode;
 extern u8 D_80144BF4;
 extern void *D_80148BF8;
 extern u8 viewMtx[];
@@ -178,7 +178,7 @@ void setRenderMode(s32);
         { Gfx *_g = gDisplayListPos++; _g->words.w0 = (0xB7000000); _g->words.w1 = (u32)(0x00010001); };
         { Gfx *_g = gDisplayListPos++; _g->words.w0 = (0xB900031D); _g->words.w1 = (u32)(0xC8113078); };
     }
-    currentRenderMode = 0;
+    curRenderMode = 0;
     setRenderMode(-1);
     if (!D_80144BF4) { Gfx *_g = gDisplayListPos++; _g->words.w0 = (0xB9000002); _g->words.w1 = (u32)(1); };
 }

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 s32 clampMapNumber();                                /* extern */
 extern M2C_UNK mapInfoTable;
 
-/* Returns the word at offset 4 of a map's 0x40-byte mapInfo entry, clamping the map number to a valid map. */
+/* Returns the word at offset 4 of a map's 0x40-byte mapInfoEntries entry, clamping the map number to a valid map. */
 s32 getMapInfoWord4(s32 mapNum) {
     return *((M2C_UNK *)((s8 *)&mapInfoTable + (clampMapNumber(mapNum) << 6)));
 }

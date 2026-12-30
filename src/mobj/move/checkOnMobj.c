@@ -58,7 +58,7 @@ mobj_t *checkOnMobj(mobj_t *thing)
 	ceilingLine = NULL;
 
 	// the base floor / ceiling is from the subsector that contains the
-	// point. Any contacted blockmapLines the step closer together will adjust them
+	// point. Any contacted blockmapData the step closer together will adjust them
 	tmFloorZ = tmDropoffZ = newsubsec->sector->floorheight;
 	tmCeilingZ = newsubsec->sector->ceilingheight;
 	tmFloorPic = newsubsec->sector->floorpic;

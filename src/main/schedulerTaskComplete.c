@@ -40,7 +40,7 @@ typedef struct {
 } OSSched;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 osSendMesg(OSMesgQueue *, OSMesg, s32);
-extern int rdpBusy, D_80069664;
+extern int rdpBusy, schedRdpStartCount;
 #define osRecvMesg func_80054FC0
 #define osSendMesg func_800555C0
 #define osViBlack func_8005C6A0
@@ -62,7 +62,7 @@ s32 osDpSetNextBuffer(void *, u64);
 void osSpTaskYield(void);
 u32 osSpTaskYielded(OSTask *);
 #define dp_busy rdpBusy
-#define dpCount D_80069664
+#define dpCount schedRdpStartCount
 #define __scHandleRDP noopHook
 #define __scHandleRSP noopVoid
 #define __scYield musNoOp

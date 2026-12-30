@@ -17,9 +17,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 sprintf();
-extern s32 s_MAP_02d_80069C00;
+extern s32 mapLumpNameFormat;
 
 /* Writes the map lump name (MAPnn) for map number mapNum into dest. */ void formatMapName(s32 dest, s32 mapNum) {
-    sprintf(dest, &s_MAP_02d_80069C00, mapNum);
+    sprintf(dest, &mapLumpNameFormat, mapNum);
 }
 

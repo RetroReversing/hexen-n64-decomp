@@ -164,7 +164,7 @@ extern u8 pRandomTable[];
 extern s32 rndIndex;
 hx_angle_t pointToAngleFrom(hx_fixed_t, hx_fixed_t, hx_fixed_t, hx_fixed_t);
 extern s16 puffType;
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 aimLineAttack(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 extern s32 weaponManaCost[4][4];
 void setPsprite(hx_player_t *, s32, hx_statenum_t);

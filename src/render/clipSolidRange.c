@@ -1,16 +1,16 @@
 #include "decompdecomp_sync_37f79d123d07f140be0b.h"
 #line 1 "func.c"
 typedef struct { s32 first, last; } hx_cliprange_t;
-extern s32 solidClipChanges;
+extern s32 solidClipChangeCount;
 extern hx_cliprange_t solidSegs[128], *newEnd;
 void clipSolidRange(s32, s32);
 /* Adds the screen-column span [first,last] to the solidSegs list of covered
- * ranges, merging and shifting entries as needed. solidClipChanges counts the
+ * ranges, merging and shifting entries as needed. solidClipChangeCount counts the
  * edits, so the caller knows whether the span added anything new. */
 void clipSolidRange (int first, int last)
 {
  hx_cliprange_t *seg, *startSeg;
- solidClipChanges = 0;
+ solidClipChangeCount = 0;
  startSeg = solidSegs;
  while (startSeg->last < first-1)
   startSeg++;
@@ -18,7 +18,7 @@ void clipSolidRange (int first, int last)
  {
   if (last < startSeg->first-1)
   {
-   solidClipChanges++;
+   solidClipChangeCount++;
    seg = newEnd;
    newEnd++;
    while (seg != startSeg)
@@ -30,7 +30,7 @@ void clipSolidRange (int first, int last)
    seg->last = last;
    return;
   }
-  solidClipChanges++;
+  solidClipChangeCount++;
   startSeg->first = first;
  }
  if (last <= startSeg->last)
@@ -38,7 +38,7 @@ void clipSolidRange (int first, int last)
  seg = startSeg;
  while (last >= (seg+1)->first-1)
  {
-  solidClipChanges++;
+  solidClipChangeCount++;
   seg++;
   if (last <= seg->last)
   {
@@ -46,7 +46,7 @@ void clipSolidRange (int first, int last)
    goto crunch;
   }
  }
- solidClipChanges++;
+ solidClipChangeCount++;
  startSeg->last = last;
 crunch:
  if (seg == startSeg)

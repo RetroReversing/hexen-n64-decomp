@@ -10,11 +10,11 @@ void drawGameFrame(void);
 void updateActiveSequences(void);
 extern u32 prevTicTime;
 extern u32 lastTicTime;
-extern s32 startupFrameCount;
+extern s32 startupFrameCountdown;
 
-/* Main loop: starts the game, then each pass waits for a new tic, runs tics, updates sequences and network, and draws a frame. startupFrameCount counts down from 4 and stops at 0. */ void gameLoop(void) {
+/* Main loop: starts the game, then each pass waits for a new tic, runs tics, updates sequences and network, and draws a frame. startupFrameCountdown counts down from 4 and stops at 0. */ void gameLoop(void) {
     gameStartupInit();
-    startupFrameCount = 4;
+    startupFrameCountdown = 4;
 loop_1:
     if (getTicTime() == lastTicTime) {
         do {
@@ -28,9 +28,9 @@ loop_1:
     zoneBumpSecondaryTags();
     netUpdateTics();
     drawGameFrame();
-    if (startupFrameCount == 0) {
+    if (startupFrameCountdown == 0) {
         goto loop_1;
     }
-    startupFrameCount -= 1;
+    startupFrameCountdown -= 1;
     goto loop_1;
 }

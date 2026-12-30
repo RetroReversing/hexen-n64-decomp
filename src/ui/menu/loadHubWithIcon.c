@@ -11,7 +11,7 @@ s32 cacheLumpNum(s32, s32);
 void loadHubState(s32);
 void gameResetBeforeNew(void);
 void closeMenu(void);
-extern char s_LOADICON_8013BF30[];
+extern char lumpNameLoadIcon[];
 extern s16 gameAction;
 extern s16 playerClassMap;
 extern s32 statusBarYOffset;
@@ -19,7 +19,7 @@ extern s16 menuPicks;
 
 /* Draws the LOADICON patch, then loads the hub state for hub and closes the menu. */
 void loadHubWithIcon(s32 hub) {
-    drawPatchAt(0x64, 0x44, cacheLumpNum(getLumpNumForName(s_LOADICON_8013BF30), 0x62));
+    drawPatchAt(0x64, 0x44, cacheLumpNum(getLumpNumForName(lumpNameLoadIcon), 0x62));
     gfxFlushTriBatches();
     gfxSubmitFrameAndSwapPalette();
     intermissionFlushAudio();

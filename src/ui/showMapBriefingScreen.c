@@ -17,15 +17,15 @@ void initFireIntro();
 extern s32 gfxFrameActive;
 extern s16 deathmatch;
 extern s8 D_80144BF4;
-extern u8 s_PRESS_ANY_BUTTON_TO_8013BAEC;
-extern u8 s_teleicon_8013BAE0;
+extern u8 msgPressAnyButton;
+extern u8 teleIconLumpName;
 
 /* Draws the map briefing screen for a map: the teleport icon in deathmatch, the briefing text and a "press any button" prompt. Then hands over to the intro fire effect. */
 void showMapBriefingScreen(s32 arg0) {
     s32 teleIconLump;
 
     intermissionFlushAudio();
-    teleIconLump = cacheLumpNum(getLumpNumForName(&s_teleicon_8013BAE0), 0x62);
+    teleIconLump = cacheLumpNum(getLumpNumForName(&teleIconLumpName), 0x62);
     D_80144BF4 = 0;
     gfxSubmitFrameAndSwapPalette();
     gfxBeginFrameForLayout();
@@ -39,7 +39,7 @@ void showMapBriefingScreen(s32 arg0) {
     gfxBeginFrameForLayout();
     setAutomapGfxState();
     drawMapBriefing(arg0);
-    drawCenteredMsg(&s_PRESS_ANY_BUTTON_TO_8013BAEC, 0xC8);
+    drawCenteredMsg(&msgPressAnyButton, 0xC8);
     gfxFlushTriBatches();
     gfxFrameActive = 0;
     submitGfxTask();

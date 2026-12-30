@@ -176,7 +176,7 @@ typedef struct hx_player_s {
     s32 worldTimer;
 } hx_player_t;
 extern s16 validCount;
-extern s32 solidClipChanges, D_80141658;
+extern s32 solidClipChangeCount, D_80141658;
 extern hx_seg_t *curSeg;
 extern hx_sector_t *frontsector, *backsector;
 extern s32 viewAngleToX[];
@@ -242,12 +242,12 @@ hx_angle_t pointToAngle(hx_fixed_t, hx_fixed_t);
  }
 clippass:
  clipPassRange (x1, x2-1);
- if (solidClipChanges)
+ if (solidClipChangeCount)
   storeWallRange(line);
  return;
 clipsolid:
  clipSolidRange (x1, x2-1);
- if (solidClipChanges)
+ if (solidClipChangeCount)
   storeWallRange(line);
 }
 

@@ -3,7 +3,7 @@
 extern s32 statusBarYOffset;
 extern player_t *statusPlayer;
 extern s32 classArmorMax[][4];
-extern char s_keyslot1_8013A94C[], s_armslot1_8013A958[], s_armslot1_8013A964[], s_armslot1_8013A970[];
+extern char keySlotLumpBase[], lumpNameArmSlot1[], armorSlotLumpBase[], lumpNameArmorSlotBase3[];
 void drawPatchAt(s32 x, s32 y, void *patch);
 void drawStatusPatchFaded(s32 x, s32 y, void *patch);
 void drawStatusPatchDimmed(s32 x, s32 y, void *patch);
@@ -22,7 +22,7 @@ void drawStatusKeysAndArmor(void) {
     for (i = 0; i < 11 && xPosition <= 126; i++) {
         if (statusPlayer->keys & (1 << i)) {
             drawPatchAt(xPosition, statusBarYOffset + 0xC2,
-                cacheLumpNum(getLumpNumForName(s_keyslot1_8013A94C) + i, 0x62));
+                cacheLumpNum(getLumpNumForName(keySlotLumpBase) + i, 0x62));
             xPosition += 20;
         }
     }
@@ -30,13 +30,13 @@ void drawStatusKeysAndArmor(void) {
         if (!statusPlayer->armorpoints[i]) continue;
         if (statusPlayer->armorpoints[i] <= classArmorMax[statusPlayer->pclass][i] >> 2) {
             drawStatusPatchFaded(150 + 31 * i, statusBarYOffset + 0xC2,
-                cacheLumpNum(getLumpNumForName(s_armslot1_8013A958) + i, 0x62));
+                cacheLumpNum(getLumpNumForName(lumpNameArmSlot1) + i, 0x62));
         } else if (statusPlayer->armorpoints[i] <= classArmorMax[statusPlayer->pclass][i] >> 1) {
             drawStatusPatchDimmed(150 + 31 * i, statusBarYOffset + 0xC2,
-                cacheLumpNum(getLumpNumForName(s_armslot1_8013A964) + i, 0x62));
+                cacheLumpNum(getLumpNumForName(armorSlotLumpBase) + i, 0x62));
         } else {
             drawPatchAt(150 + 31 * i, statusBarYOffset + 0xC2,
-                cacheLumpNum(getLumpNumForName(s_armslot1_8013A970) + i, 0x62));
+                cacheLumpNum(getLumpNumForName(lumpNameArmorSlotBase3) + i, 0x62));
         }
     }
 }

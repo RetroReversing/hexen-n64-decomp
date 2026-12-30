@@ -24,7 +24,7 @@ extern fixed_t bottomSlope;
 extern fixed_t tmFloorZ;
 extern fixed_t lowFloorZ;
 extern fixed_t tmDropoffZ;
-extern line_t *specHit[];
+extern line_t *specHitLines[];
 extern int numSpecHit;
 
 /* Tests whether the moving thing (tmThing) may cross line ld; narrows the tm floor/ceiling/dropoff limits and queues special lines, or returns false if the line blocks. */ boolean checkLine(line_t *ld)
@@ -104,7 +104,7 @@ extern int numSpecHit;
 	}
 	if(ld->special)
 	{ // Contacted a special line, add it to the list
-		specHit[numSpecHit] = ld;
+		specHitLines[numSpecHit] = ld;
 		numSpecHit++;
 	}
 	return(true);

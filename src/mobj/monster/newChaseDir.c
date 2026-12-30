@@ -11,8 +11,8 @@
 #define P_Random() (pRandomTable[(++rndIndex) & 0xFF])
 #define abs(x) ((x) < 0 ? -(x) : (x))
 #define DI_SOUTHEAST 7
-extern int opposite[];
-extern int diags[];
+extern int oppositeMoveDir[];
+extern int diagMoveDir[];
 boolean tryWalkDir(mobj_t *actor);
 extern int rndIndex;
 extern u8 pRandomTable[];
@@ -26,7 +26,7 @@ void newChaseDir (mobj_t *actor)
 	dirtype_t       tdir, olddir, turnaround;
 
 	olddir = actor->movedir;
-	turnaround = opposite[olddir];
+	turnaround = oppositeMoveDir[olddir];
 
 	deltax = actor->target->x - actor->x;
 	deltay = actor->target->y - actor->y;
@@ -46,7 +46,7 @@ void newChaseDir (mobj_t *actor)
 	// try direct route
 	if (dirs[1] != DI_NODIR && dirs[2] != DI_NODIR)
 	{
-		actor->movedir = diags[((deltay < 0) << 1) + (deltax > 0)];
+		actor->movedir = diagMoveDir[((deltay < 0) << 1) + (deltax > 0)];
 		if (actor->movedir != turnaround && tryWalkDir(actor))
 			return;
 	}

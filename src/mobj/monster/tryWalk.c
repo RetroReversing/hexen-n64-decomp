@@ -16,7 +16,7 @@ boolean tryMove(mobj_t *thing, fixed_t x, fixed_t y);
 extern boolean floatOk;
 extern fixed_t tmFloorZ;
 extern int numSpecHit;
-extern line_t *specHit[];
+extern line_t *specHitLines[];
 boolean activateLine(line_t *ld, mobj_t *mo, int side, int activationType);
 int spawnFloorSplash(mobj_t *thing);
 
@@ -58,7 +58,7 @@ boolean tryWalk(mobj_t *actor)
 		opened = false;
 		while(numSpecHit--)
 		{
-			line = specHit[numSpecHit];
+			line = specHitLines[numSpecHit];
 			// if the special isn't a door that can be opened, return false
 			if(activateLine(line, actor, 0, SPAC_USE))
 			{

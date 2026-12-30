@@ -11,7 +11,7 @@ extern s32 sAudioHeapDesc[], contMsgQueue[], sViRetraceMsgQueue[], sContMsgBuf[]
 extern u8 retraceSched[];
 extern u8 sInitGraphicsThreadStack[0x2000];
 extern Task gfxTasks[];
-extern u8 rspOutputBufEnd[0x2A780];
+extern u8 audioHeapArea[0x2A780];
 void osCreateScheduler(void *, void *, s32, u8, u8);
 void osScAddClient(void *, void *, void *);
 void audioInit(void *);
@@ -63,7 +63,7 @@ void osViSwapBuffer(void *);
     osScAddClient(retraceSched, schedClient, gfxMsgQueue);
     scanControllerPaks();
     for (i = 0; i < 0x2A780; i++) {
-        rspOutputBufEnd[i] = 0;
+        audioHeapArea[i] = 0;
     }
     audioInit(sAudioHeapDesc);
     gameLoop();

@@ -6,7 +6,7 @@ s32 cacheLumpNum(s32, s32);
 s32 mapInfoCluster(s32);
 void closeMessage();
 void pakResetNameEntry();
-extern char s_MENUCND0_8013C2D8[];
+extern char lumpNameMenuBackground[];
 extern s32 menuOpenFlag;
 extern s32 mainMenuPage;
 extern s32 D_80136764;
@@ -20,7 +20,7 @@ extern s16 demoplayback;
 extern s32 attractTimer;
 extern s16 menuActive;
 extern s32 *currentMenu;
-extern s32 menuDepth;
+extern s32 menuStackDepth;
 extern s32 itemOn;
 extern s32 titleAnimTick;
 extern s16 D_8014A650;
@@ -51,8 +51,8 @@ block_6:
             *(s32 *)((u8 *)&D_80136C38 + 0x14) = 0;
         }
         if (menuActive == 0) {
-            menuDepth = 0;
-            var_s1 = getLumpNumForName(s_MENUCND0_8013C2D8);
+            menuStackDepth = 0;
+            var_s1 = getLumpNumForName(lumpNameMenuBackground);
             for (i = 0; i < 3; i++) {
                 menuHeaderFrames[i] = cacheLumpNum(var_s1++, 1);
             }

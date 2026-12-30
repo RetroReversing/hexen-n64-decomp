@@ -12,7 +12,7 @@ extern GfxTask gfxTasks[2];
 extern OSScTask *curGfxTask;
 extern s32 gfxBankIndex, gfxTaskPending, gfxFrameActive;
 extern Gfx *gDisplayListPos, *gfxDisplayListStart;
-extern u8 rspBootUcode[], rspBootUcodeEnd[], rspUcode[], rspUcodeData[], rspUcodeEnd[], rspOutputBuf[], rspOutputBufEnd[], rspYieldData[], gfxMsgQueue[];
+extern u8 rspBootUcode[], rspBootUcodeEnd[], rspUcode[], rspUcodeData[], rspUcodeEnd[], rspOutputBuf[], audioHeapArea[], rspYieldBuf[], gfxMsgQueue[];
 void waitGfxTaskDone(void); void osWritebackDCacheAll(void); void sendGfxTask(void);
 /* Ends the display list, fills in the RSP task for the current palette bank,
  * and sends it to the graphics thread. Waits for the previous task first. */
@@ -35,8 +35,8 @@ void gfxSubmitFrame(void) {
     curGfxTask->list.dram_stack = 0;
     curGfxTask->list.dram_stack_size = 0;
     curGfxTask->list.output_buff = rspOutputBuf;
-    curGfxTask->list.output_buff_size = rspOutputBufEnd;
-    curGfxTask->list.yield_data_ptr = rspYieldData;
+    curGfxTask->list.output_buff_size = audioHeapArea;
+    curGfxTask->list.yield_data_ptr = rspYieldBuf;
     curGfxTask->list.yield_data_size = 0xC00;
     curGfxTask->next = 0;
     curGfxTask->flags = 0x23;

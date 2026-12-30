@@ -23,18 +23,18 @@ M2C_UNK drawMenuHeader(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK checkCheatEntry();                            /* extern */
 M2C_UNK drawMenuCheatOption(s32, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 cheatEnabledMask;
-extern M2C_UNK s_ALL_ARTIFACTS_8013C290;
-extern M2C_UNK s_ALL_KEYS_8013C284;
-extern M2C_UNK s_ALL_WEAPONS_8013C2A0;
-extern M2C_UNK s_COLLECT_CHEATS_8013C274;
-extern M2C_UNK s_PUZZLE_ITEMS_8013C2AC;
+extern M2C_UNK msgCheatAllArtifactsLabel;
+extern M2C_UNK msgCheatAllKeysLabel;
+extern M2C_UNK msgCheatAllWeaponsLabel;
+extern M2C_UNK msgCollectCheatsHeader;
+extern M2C_UNK msgCheatPuzzleItemsLabel;
 
 /* Draws the COLLECT CHEATS menu page: a header and four toggle rows (keys, artifacts, weapons, puzzle items), each shown on when its bit is set in cheatEnabledMask, then resets the menu fade and checks cheat entry. */ void drawCollectCheatsMenu(void) {
-    drawMenuHeader(&s_COLLECT_CHEATS_8013C274, 0x10);
-    drawMenuCheatOption(cheatEnabledMask & 0x20, &s_ALL_KEYS_8013C284, 0, 0);
-    drawMenuCheatOption(cheatEnabledMask & 0x40, &s_ALL_ARTIFACTS_8013C290, 0, 1);
-    drawMenuCheatOption(cheatEnabledMask & 0x80, &s_ALL_WEAPONS_8013C2A0, 0, 2);
-    drawMenuCheatOption(cheatEnabledMask & 0x100, &s_PUZZLE_ITEMS_8013C2AC, 0, 3);
+    drawMenuHeader(&msgCollectCheatsHeader, 0x10);
+    drawMenuCheatOption(cheatEnabledMask & 0x20, &msgCheatAllKeysLabel, 0, 0);
+    drawMenuCheatOption(cheatEnabledMask & 0x40, &msgCheatAllArtifactsLabel, 0, 1);
+    drawMenuCheatOption(cheatEnabledMask & 0x80, &msgCheatAllWeaponsLabel, 0, 2);
+    drawMenuCheatOption(cheatEnabledMask & 0x100, &msgCheatPuzzleItemsLabel, 0, 3);
     resetMenuFade();
     checkCheatEntry();
 }

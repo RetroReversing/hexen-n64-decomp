@@ -499,9 +499,9 @@ extern void guFrustum(Mtx *m, float l, float r, float b, float t,
 		      float n, float f, float scale);
 extern void guFrustumF(float mf[4][4], float l, float r, float b, float t, 
 		       float n, float f, float scale);
-extern void guPerspective(Mtx *m, u16 *perspNorm, float fovy, 
+extern void guPerspective(Mtx *m, u16 *perspNormFactor, float fovy, 
 			  float aspect, float near, float far, float scale);
-extern void guPerspectiveF(float mf[4][4], u16 *perspNorm, float fovy, 
+extern void guPerspectiveF(float mf[4][4], u16 *perspNormFactor, float fovy, 
 			   float aspect, float near, float far, float scale);
 extern void guLookAt(Mtx *m, 
 			float xEye, float yEye, float zEye,

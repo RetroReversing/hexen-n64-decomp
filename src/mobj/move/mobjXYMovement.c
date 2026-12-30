@@ -169,7 +169,7 @@ hx_angle_t pointToAngleFrom(hx_fixed_t, hx_fixed_t, hx_fixed_t, hx_fixed_t);
 s32 P_AproxDistance(hx_fixed_t, hx_fixed_t);
 f32 cosFloat(f32);
 f32 func_80059D80(f32);
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 tryMove(hx_mobj_t *, hx_fixed_t, hx_fixed_t);
 s32 setMobjState(hx_mobj_t *, s16);
 void explodeMissile(hx_mobj_t *);

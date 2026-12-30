@@ -210,7 +210,7 @@ void makeLineDivline(hx_line_t *, hx_divline_t *);
 s32 addBlockLineIntercepts(s32, s32);
 extern hx_polyblock_t **polyBlockLinks;
 extern hx_polyblock_t **polyBlockLinks;
-extern s16 *blockmapOffsets, *blockmapLines;
+extern s16 *blockmapOffsets, *blockmapData;
 /* Adds the one- and two-sided lines in blockmap cell (x, y) that cross pathTrace to interceptPtr; returns 0 if a one-sided line blocks the path. */ s32 addBlockLineIntercepts (int x, int y )
 {
  int cellOffset;
@@ -260,7 +260,7 @@ extern s16 *blockmapOffsets, *blockmapLines;
   polyLink = polyLink->next;
  }
  cellOffset = *(blockmapOffsets+cellOffset);
- for ( lineList = blockmapLines+cellOffset ; *lineList != -1 ; lineList++)
+ for ( lineList = blockmapData+cellOffset ; *lineList != -1 ; lineList++)
  {
   lineDef = &lines[*lineList];
   if (lineDef->validcount == validCount)

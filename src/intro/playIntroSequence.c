@@ -72,7 +72,7 @@ void applySettingLevels(void);
     static f32 D_803D1F54;
     static s32 D_803D1F58;
     s32 i;
-    u16 perspNorm;
+    u16 perspNormFactor;
     s32 j;
     s32 fadeLevel;
     s32 fadeStep;
@@ -246,8 +246,8 @@ dst = paletteTexBank + base;
             }
             gfxFlushTriBatches();
         }
-        func_800559F0(&D_803D1A80[gfxBankIndex], &perspNorm, 45.0f, 1.3333334f, 1.0f, 20000.0f, 1.0f);
-        G(0xBC00000E, perspNorm)
+        func_800559F0(&D_803D1A80[gfxBankIndex], &perspNormFactor, 45.0f, 1.3333334f, 1.0f, 20000.0f, 1.0f);
+        G(0xBC00000E, perspNormFactor)
         func_80055EC8(&D_803D1BA8[gfxBankIndex], 0.0f, 0.0f, 0.0f, 0, 0, -100.0f, 0, 1.0f, 0);
         guRotate(&D_803D1DA8[gfxBankIndex], angle, -1.0f, 0, 0);
         func_80055F88(&D_803D1C28[gfxBankIndex], D_803D1F34, D_803D1F38, D_803D1F3C - 2100.0);

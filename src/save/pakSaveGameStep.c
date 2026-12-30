@@ -10,7 +10,7 @@ extern s32 pakPortReady[], saveLoadStep, loadGameTimer, D_8014A668, D_8014A66C, 
 extern u8 nameEntryChars[], nameEntryBuf[], *D_8014A670;
 extern u32 hexenNoteGameCode;
 extern u16 pakCompanyCode;
-extern u8 noteExtBuf[], hexenNoteName[];
+extern u8 pakNoteExt[], hexenNoteName[];
 void func_80119880(s32, s32, void *);
 typedef struct { u8 b[4]; s16 unk4, unk6; u8 pad[8]; } padin_t;
 extern padin_t keyDown[];
@@ -135,8 +135,8 @@ void showHudMessage(char *, s32, s32);
         intermissionLoaded = 0;
         if (pakSlotFile[nameEntrySlot] >= 0 && !func_80057DA0(&pakInfo->pfs[pakSelectedPort], pakSlotFile[nameEntrySlot], st)) pakDeleteFile(st);
         for (i = 0; i < 16; i++) D_8014A670[i] = nameEntryBuf[i];
-        noteExtBuf[0] = 0;
-        if (!pakAllocateFile(&pakInfo->pfs[pakSelectedPort], pakCompanyCode, hexenNoteGameCode, hexenNoteName, noteExtBuf, D_8014A668, &file_no)) {
+        pakNoteExt[0] = 0;
+        if (!pakAllocateFile(&pakInfo->pfs[pakSelectedPort], pakCompanyCode, hexenNoteGameCode, hexenNoteName, pakNoteExt, D_8014A668, &file_no)) {
             err = 0;
             for (i = 0; i < D_8014A66C; i += 256) err += func_800574C0(&pakInfo->pfs[pakSelectedPort], file_no, 1, i, 256, D_8014A670 + i);
             clearMemory(lzhufInputChunk, 0, 256);

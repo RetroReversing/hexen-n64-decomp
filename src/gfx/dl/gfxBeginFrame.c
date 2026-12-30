@@ -11,7 +11,7 @@ extern s32 gfxFrameActive, gfxBankIndex;
 extern u32 patchSegmentBase;
 extern u8 D_80000400[], D_80025C00[], unpackBuf[], paletteTexBank[];
 extern Gfx rdpFrameInitDL[], gfxFrameInitDl[];
-extern u8 D_80144BF4; extern u16 perspNorm;
+extern u8 D_80144BF4; extern u16 perspNormFactor;
 void gfxSwapDisplayBuffers(void); u32 osVirtualToPhysical(void *);
 /* Starts a display list frame: sets the texture and tile addresses, the palette bank, and for modes 0 and 1 a fill colour from the current fade level; ends with the unpack buffer and render state. */ void gfxBeginFrame(s32 mode) {
     s32 fillColor;
@@ -31,7 +31,7 @@ void gfxSwapDisplayBuffers(void); u32 osVirtualToPhysical(void *);
         gfx1(gDisplayListPos++, 0xFF10013F, osVirtualToPhysical(gfxBankIndex ? D_80025C00 : D_80000400));
     }
     gfx1(gDisplayListPos++, 0xFE000000, K0_TO_PHYS(unpackBuf));
-    gfx1(gDisplayListPos++, 0xBC00000E, perspNorm);
+    gfx1(gDisplayListPos++, 0xBC00000E, perspNormFactor);
     gfx1(gDisplayListPos++, 0xBA000602, 0);
     gfx1(gDisplayListPos++, 0xFCFFFFFF, 0xFFFCF279);
     gfx1(gDisplayListPos++, 0xBB000001, 0xFFFFFFFF);

@@ -9,7 +9,7 @@ extern s32 pakPortReady[], saveLoadStep, loadGameTimer, D_8014A668, D_8014A66C, 
 extern u8 nameEntryChars[], nameEntryBuf[], *D_8014A670;
 extern u32 hexenNoteGameCode;
 extern u16 pakCompanyCode;
-extern u8 noteExtBuf[], hexenNoteName[];
+extern u8 pakNoteExt[], hexenNoteName[];
 extern char D_8013C368[], D_8013C374[], D_8013C388[], D_8013C38C[], D_8013C390[], D_8013C3A8[], D_8013C3C0[], D_8013C3CC[], D_8013C3E4[], D_8013C3F8[], D_8013C400[];
 void drawYellowMenuSubText(char *, s32, s32);
 void drawMenuSubText(void *, s32, s32);
@@ -41,7 +41,7 @@ void *cacheLump(char *, s32);
         max = 0;
         used = 0;
     }
-    noteExtBuf[0] = 0;
+    pakNoteExt[0] = 0;
     func_80119880(x, y, cacheLumpNum(gfxLump, 0x62));
     func_80119880(x + 63, y, cacheLumpNum(gfxLump + 1, 0x62));
     func_80119880(x + 126, y, cacheLumpNum(gfxLump + 2, 0x62));
@@ -77,7 +77,7 @@ void *cacheLump(char *, s32);
             if (pakInfo->state[i].game_code != hexenNoteGameCode || pakInfo->state[i].company_code != pakCompanyCode) continue;
             {
                 for (j = 0; j < 4; j++) {
-                    if (pakInfo->state[i].ext_name[j] != noteExtBuf[j]) {
+                    if (pakInfo->state[i].ext_name[j] != pakNoteExt[j]) {
                         j = -1;
                         break;
                     }

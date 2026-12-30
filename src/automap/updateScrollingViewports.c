@@ -4,7 +4,7 @@ extern s32 consolePlayer, automapViewX, automapViewY, automapViewW, automapViewH
 extern vertex_t amPanInc[4], D_8013D7A0[4];
 extern fixed_t amMtofZoomMul[4], amFtomZoomMul[4], amMX[4], amMY[4], amMX2[4], amMY2[4], amMW[4], amMH[4], amMinX, amMinY, amMaxX, amMaxY, amMaxW, amMaxH, amMinW, amMinH, amMinScaleMtof, amMaxScaleMtof, amOldMW[4], amOldMH[4], amOldMX[4], amOldMY[4], amScaleFtomByPlayer[4], amScaleMtofByPlayer[4];
 extern s16 automapOn[4], D_80120E40, D_80120E44, automapRequest[4], automapPanHoldTimer[4], playerStickX[4], analogStickY[4], gameState, menuActive, demoplayback;
-extern s32 D_80120E18, amFullW, amFullH, automapLastMap, automapLastSub, automapOtherKeyFlag, automapMapKeyLatch, prevMap, episodeNum, viewportLayout, eventPlayer, eventKeyBase, playerMoveMode[4], pakPorts[4];
+extern s32 D_80120E18, automapFullWidth, automapFullHeight, automapLastMap, automapLastSub, automapOtherKeyFlag, automapMapKeyLatch, prevMap, episodeNum, viewportLayout, eventPlayer, eventKeyBase, playerMoveMode[4], pakPorts[4];
 extern player_t players[4];
 typedef struct { u16 button; s8 x, y; u16 err; } pad_t;
 extern pad_t contPadData[];

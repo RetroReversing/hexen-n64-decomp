@@ -163,7 +163,7 @@ typedef struct hx_player_s {
 extern u8 pRandomTable[];
 extern s32 rndIndex;
 extern s16 puffType;
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 aimLineAttack(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 void lineAttack(hx_mobj_t *, hx_angle_t, hx_fixed_t, hx_fixed_t, s32);
 void turnToLineTarget(hx_mobj_t *);

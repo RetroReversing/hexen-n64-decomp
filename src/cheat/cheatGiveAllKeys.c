@@ -7,12 +7,12 @@ extern s32 menuPlayerNum;
 extern s32 gameSkill;
 typedef struct { u16 f0; u8 pad[410]; } Slot_8013DB5C;
 extern Slot_8013DB5C D_8013DB5C[];
-extern u8 s_ALL_KEYS_8013C644;
+extern u8 msgAllKeysCheat;
 
 /* ALL KEYS cheat: when cheat flag 0x20 is on and skill is not 4, sets the current player's key mask to all keys (0x7FF) and shows a HUD message. */ void cheatGiveAllKeys(s32 unused) {
     if ((cheatEnabledMask & 0x20) && (gameSkill != 4)) {
         D_8013DB5C[menuPlayerNum].f0 = 0x7FF;
-        showHudMessage(&s_ALL_KEYS_8013C644, 0x28, 0x1E);
+        showHudMessage(&msgAllKeysCheat, 0x28, 0x1E);
     }
 }
 

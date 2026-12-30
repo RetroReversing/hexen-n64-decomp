@@ -165,7 +165,7 @@ extern s32 rndIndex;
 void startSound(hx_mobj_t *, s32);
 f32 cosFloat(f32);
 f32 func_80059D80(f32);
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 setMobjState(hx_mobj_t *, s16);
 hx_mobj_t *spawnMobj(hx_fixed_t, hx_fixed_t, hx_fixed_t, s16);
 void mobjClearFlags2Bit20(hx_mobj_t *);

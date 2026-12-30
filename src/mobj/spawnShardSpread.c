@@ -163,7 +163,7 @@ typedef struct hx_player_s {
 } hx_player_t;
 extern u8 pRandomTable[];
 extern s32 rndIndex;
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 setMobjState(hx_mobj_t *, s16);
 hx_mobj_t *spawnMobj(hx_fixed_t, hx_fixed_t, hx_fixed_t, s16);
 extern s16 deathmatch, netgame;

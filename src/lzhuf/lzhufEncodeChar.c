@@ -11,10 +11,10 @@
 #define MAX_FREQ 0x8000
 #define text_buf textBuf
 #define lson lzhufLson
-#define rson D_8007DFD8
+#define rson lzhufRson
 #define dad lzhufDad
 #define freq freq
-#define prnt prnt
+#define lzhufParent lzhufParent
 #define son son
 #define match_position lzhufMatchPosition
 #define match_length lzhufMatchLength
@@ -32,7 +32,7 @@ extern s16 lson[N + 1];
 extern s16 rson[N + 257];
 extern s16 dad[N + 1];
 extern u16 freq[T + 1];
-extern s16 prnt[T + N_CHAR];
+extern s16 lzhufParent[T + N_CHAR];
 extern s16 son[T];
 extern s16 match_position;
 extern s16 match_length;
@@ -53,11 +53,11 @@ u16 code; u16 node; s32 codeLen;
 
     code = 0;
     codeLen = 0;
-    node = prnt[c + T];
+    node = lzhufParent[c + T];
     do {
         code = (code << 1) | (node & 1);
         codeLen++;
-        node = prnt[node];
+        node = lzhufParent[node];
     } while (node != R);
     lzhufPutCode(codeLen, code);
     updateHuffmanModel(c);

@@ -25,33 +25,33 @@ M2C_UNK drawMenuHeader(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 menuPlayerCount;
 extern s16 statusBarOn;
 extern s16 optZoom;
-extern M2C_UNK s_CONFIGURE_8013C1E4;
-extern M2C_UNK s_DETAIL_8013C1F0;
-extern M2C_UNK s_HIGH_8013C1F8;
-extern M2C_UNK s_LOW_8013C200;
-extern M2C_UNK s_ONE_80136EC8;
-extern M2C_UNK s_SMOOTH_8013C210;
-extern M2C_UNK s_ZOOM_8013C208;
+extern M2C_UNK msgConfigureHeader;
+extern M2C_UNK msgDetailLabel;
+extern M2C_UNK msgDetailHighValue;
+extern M2C_UNK msgDetailLowOptionValue;
+extern M2C_UNK playerCountWords;
+extern M2C_UNK msgSmoothLabel;
+extern M2C_UNK msgZoomOnValue;
 
 /* Draws the Configure options page: the header, the detail (HIGH/LOW) and zoom/smooth settings, and the current map-size line. */ void drawConfigureMenu(void) {
-    drawMenuHeader(&s_CONFIGURE_8013C1E4, 0x10);
-    drawMenuText((s32) ((menuPlayerCount * 8) - 8 + (s32) &s_ONE_80136EC8), 0xC8, 0x3A);
+    drawMenuHeader(&msgConfigureHeader, 0x10);
+    drawMenuText((s32) ((menuPlayerCount * 8) - 8 + (s32) &playerCountWords), 0xC8, 0x3A);
     if (menuPlayerCount >= 2) {
         setMenuFade(0x80);
     }
-    drawMenuText((s32) &s_DETAIL_8013C1F0, 0x50, 0x4E);
+    drawMenuText((s32) &msgDetailLabel, 0x50, 0x4E);
     if (statusBarOn != 0) {
-        drawMenuText((s32) &s_HIGH_8013C1F8, 0xC8, 0x4E);
+        drawMenuText((s32) &msgDetailHighValue, 0xC8, 0x4E);
     } else {
-        drawMenuText((s32) &s_LOW_8013C200, 0xC8, 0x4E);
+        drawMenuText((s32) &msgDetailLowOptionValue, 0xC8, 0x4E);
     }
     if (menuPlayerCount >= 2) {
         resetMenuFade();
     }
     if (optZoom != 0) {
-        drawMenuText((s32) &s_ZOOM_8013C208, 0xC8, 0x62);
+        drawMenuText((s32) &msgZoomOnValue, 0xC8, 0x62);
         return;
     }
-    drawMenuText((s32) &s_SMOOTH_8013C210, 0xC8, 0x62);
+    drawMenuText((s32) &msgSmoothLabel, 0xC8, 0x62);
 }
 

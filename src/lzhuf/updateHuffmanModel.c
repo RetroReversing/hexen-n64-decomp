@@ -11,10 +11,10 @@
 #define MAX_FREQ 0x8000
 #define text_buf textBuf
 #define lson lzhufLson
-#define rson D_8007DFD8
+#define rson lzhufRson
 #define dad lzhufDad
 #define freq freq
-#define prnt prnt
+#define lzhufParent lzhufParent
 #define son son
 #define match_position lzhufMatchPosition
 #define match_length lzhufMatchLength
@@ -32,7 +32,7 @@ extern s16 lson[N + 1];
 extern s16 rson[N + 257];
 extern s16 dad[N + 1];
 extern u16 freq[T + 1];
-extern s16 prnt[T + N_CHAR];
+extern s16 lzhufParent[T + N_CHAR];
 extern s16 son[T];
 extern s16 match_position;
 extern s16 match_length;
@@ -53,7 +53,7 @@ void rebuildHuffmanTree(void);
     if (freq[R] == MAX_FREQ) {
         rebuildHuffmanTree();
     }
-    c = prnt[c + T];
+    c = lzhufParent[c + T];
     do {
         k = ++freq[c];
         if (k > freq[l = c + 1]) {
@@ -63,18 +63,18 @@ void rebuildHuffmanTree(void);
             freq[l] = k;
 
             i = son[c];
-            prnt[i] = l;
-            if (i < T) prnt[i + 1] = l;
+            lzhufParent[i] = l;
+            if (i < T) lzhufParent[i + 1] = l;
 
             j = son[l];
             son[l] = i;
 
-            prnt[j] = c;
-            if (j < T) prnt[j + 1] = c;
+            lzhufParent[j] = c;
+            if (j < T) lzhufParent[j + 1] = c;
             son[c] = j;
 
             c = l;
         }
-    } while ((c = prnt[c]) != 0);
+    } while ((c = lzhufParent[c]) != 0);
 }
 

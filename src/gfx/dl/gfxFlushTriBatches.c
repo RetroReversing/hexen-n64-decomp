@@ -171,7 +171,7 @@ typedef struct { u32 image; s16 w, h, masks, maskt, ntris, clamp; s16 *tris; } T
 
 extern s32 gTriBatchLast;
 extern Gfx *gDisplayListPos, *gDisplayListEnd;
-extern u32 gVtxPos, gVtxEnd;
+extern u32 gVtxPos, gVtxLimit;
 extern TriBatch gTriBatches[];
 extern s16 gTriBuffer[], *gTriBufferPos;
 void gfxFinishFrame(void);
@@ -223,6 +223,6 @@ void gfxFlushTriBatches(void) {
     }
     gTriBatchLast = 0;
     gTriBufferPos = gTriBuffer;
-    if (gDisplayListPos > gDisplayListEnd || gVtxPos > gVtxEnd) gfxFinishFrame();
+    if (gDisplayListPos > gDisplayListEnd || gVtxPos > gVtxLimit) gfxFinishFrame();
 }
 

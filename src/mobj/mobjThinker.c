@@ -154,7 +154,7 @@ typedef struct hx_player_s {
     s16 jumpTics;
     s32 worldTimer;
 } hx_player_t;
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 setMobjState(hx_mobj_t *, s16);
 void mobjThinker(hx_mobj_t *);
 void mobjXYMovement(hx_mobj_t *);

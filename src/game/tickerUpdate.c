@@ -20,13 +20,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawCenteredYellowMsg(s32, M2C_UNK);                /* extern */
 extern s32 tickerHold;
-extern s32 tickerMsg;
+extern s32 tickerMsgText;
 extern s16 menuActive;
 
 /* Counts down the ticker hold and redraws the ticker message while no menu is open; otherwise clears the hold. */ void tickerUpdate(void) {
     tickerHold -= 1;
-    if ((tickerMsg != 0) && (menuActive == 0)) {
-        drawCenteredYellowMsg(tickerMsg, 0xB6);
+    if ((tickerMsgText != 0) && (menuActive == 0)) {
+        drawCenteredYellowMsg(tickerMsgText, 0xB6);
         return;
     }
     tickerHold = 0;

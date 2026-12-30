@@ -320,7 +320,7 @@ typedef union {
         long long int force_structure_alignment;
 } Gfx;
 extern Gfx *gDisplayListPos;
-extern s32 currentRenderMode, defaultRenderMode, gfxBankIndex;
+extern s32 curRenderMode, defaultRenderMode, gfxBankIndex;
 extern u8 perspMtx[64], D_80148E00[][4][64], *D_80148BF8;
 void func_8005DF28(f32 [4][4], void *);
 void func_8005DD70(f32 [4][4], void *);
@@ -354,7 +354,7 @@ void drawStatusBar(void);
         drawAutomapScreen();
         return;
     }
-    currentRenderMode = defaultRenderMode = 0;
+    curRenderMode = defaultRenderMode = 0;
     gfxFlushTriBatches();
     drawSkyBackdrop();
     updatePatchScale();

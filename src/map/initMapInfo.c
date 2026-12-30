@@ -35,15 +35,15 @@ typedef struct {
   s32 fadetable;
   s32 unk3C;
 } mapInfo_t;
-extern mapInfo_t mapInfo[];
-/* Parses the MAPINFO script: fills mapInfo[] with defaults for map 1, then reads each map's settings (cluster, warp, next map, sky, lightning, fade table) and records the highest map number. */ void initMapInfo(void)
+extern mapInfo_t mapInfoEntries[];
+/* Parses the MAPINFO script: fills mapInfoEntries[] with defaults for map 1, then reads each map's settings (cluster, warp, next map, sky, lightning, fade table) and records the highest map number. */ void initMapInfo(void)
 {
   s32 map;
   s32 mapMax;
   s32 mcmdValue;
   mapInfo_t *info;
   mapMax = 1;
-  info = mapInfo;
+  info = mapInfoEntries;
   info->cluster = 0;
   info->warpTrans = 0;
   info->nextMap = 1;
@@ -59,8 +59,8 @@ extern mapInfo_t mapInfo[];
   while (nextScriptToken()) {
     scriptNextNumber();
     map = scriptNumber;
-    info = (mapInfo_t *) ((s16 *) mapInfo + (map << 5));
-    hmemcpy(info, (s32 *) mapInfo, sizeof(*info));
+    info = (mapInfo_t *) ((s16 *) mapInfoEntries + (map << 5));
+    hmemcpy(info, (s32 *) mapInfoEntries, sizeof(*info));
     info->warpTrans = map;
     skipScriptToken();
     stringCopy((s32 *) info->name, scriptToken);

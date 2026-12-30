@@ -20,10 +20,10 @@ extern f32 m2c_fbits;
 
 void drawMenuText(s32, s32, s32); /* matched callee */
 extern M2C_UNK strPleaseWait;
-extern M2C_UNK strPreparingSaveData;
+extern M2C_UNK msgPakPreparingSaveData;
 
 /* Draws the controller pak save status lines: "PREPARING SAVE DATA" and "PLEASE WAIT.". */ void drawPakSaveMessages(void) {
-    drawMenuText((s32) &strPreparingSaveData, 0x40, 0x50);
+    drawMenuText((s32) &msgPakPreparingSaveData, 0x40, 0x50);
     drawMenuText((s32) &strPleaseWait, 0x64, 0x64);
 }
 

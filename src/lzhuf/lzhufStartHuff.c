@@ -11,7 +11,7 @@
 #define MAX_FREQ 0x8000
 #define text_buf textBuf
 #define lson lzhufLson
-#define rson D_8007DFD8
+#define rson lzhufRson
 #define dad lzhufDad
 #define match_position lzhufMatchPosition
 #define match_length lzhufMatchLength
@@ -29,7 +29,7 @@ extern s16 lson[N + 1];
 extern s16 rson[N + 257];
 extern s16 dad[N + 1];
 extern u16 freq[T + 1];
-extern s16 prnt[T + N_CHAR];
+extern s16 lzhufParent[T + N_CHAR];
 extern s16 son[T];
 extern s16 match_position;
 extern s16 match_length;
@@ -52,18 +52,18 @@ void lzhufStartHuff(void) {
     for (i = 0; i < N_CHAR; i++) {
         freq[i] = 1;
         son[i] = i + T;
-        prnt[i + T] = i;
+        lzhufParent[i + T] = i;
     }
     i = 0;
     j = N_CHAR;
     while (j <= R) {
         freq[j] = freq[i] + freq[i + 1];
         son[j] = i;
-        prnt[i] = prnt[i + 1] = j;
+        lzhufParent[i] = lzhufParent[i + 1] = j;
         i += 2;
         j++;
     }
     freq[T] = 0xFFFF;
-    prnt[R] = 0;
+    lzhufParent[R] = 0;
 }
 

@@ -161,7 +161,7 @@ typedef struct hx_player_s {
     s32 worldTimer;
 } hx_player_t;
 hx_angle_t pointToAngleFrom(hx_fixed_t, hx_fixed_t, hx_fixed_t, hx_fixed_t);
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 void turnToLineTarget(hx_mobj_t *);
 /* Turns the actor toward linetarget by at most 5 degrees per call; snaps straight to the target angle when it is closer than that. */ void turnToLineTarget(hx_mobj_t *pmo)
 {

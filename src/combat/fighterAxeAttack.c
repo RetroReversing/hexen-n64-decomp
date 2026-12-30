@@ -165,7 +165,7 @@ typedef struct hx_player_s {
 extern u8 pRandomTable[];
 extern s32 rndIndex;
 extern s16 puffType;
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 aimLineAttack(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 void thrustMobj(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 extern s32 weaponManaCost[4][4];

@@ -24,12 +24,12 @@ M2C_UNK drawFragsScreen();                            /* extern */
 extern s32 intermissionExiting;
 extern s16 intermissionActive;
 extern s32 intermissionMode;
-extern s32 interPicLump;
+extern s32 intermissionPicHandle;
 extern s32 clusterTextTics;
 
 /* While the intermission is active and not exiting, draws its background patch, then either the cluster text (mode 0, while text is pending) or the frags screen. */ void intermissionDrawScreen(void) {
     if ((intermissionActive != 0) && (intermissionExiting == 0)) {
-        drawPatchAt(0, 0x14, interPicLump);
+        drawPatchAt(0, 0x14, intermissionPicHandle);
         if (intermissionMode == 0) {
             if (clusterTextTics != 0) {
                 drawClusterText();

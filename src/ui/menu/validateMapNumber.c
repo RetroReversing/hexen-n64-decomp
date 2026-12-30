@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 s32 findMapInfoIndex(s32); /* matched callee */
 s32 findLumpByName(M2C_UNK *);                       /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32);         /* extern */
-extern M2C_UNK s_MAP_02d_8013C21C;
+extern M2C_UNK fmtMapLumpNameSecond;
 
 /* Returns mapNum if its MAPxx lump exists, otherwise -1. Map numbers are first mapped to an index. */ s32 validateMapNumber(s32 mapNum) {
   s32 notFoundLump = -1;
@@ -35,7 +35,7 @@ extern M2C_UNK s_MAP_02d_8013C21C;
         return -1;
     }
     mapIndex = mapNum;
-    sprintf(&lumpName, &s_MAP_02d_8013C21C, mapIndex);
+    sprintf(&lumpName, &fmtMapLumpNameSecond, mapIndex);
     if (findLumpByName(&lumpName) == notFoundLump) {
         return -1;
     }

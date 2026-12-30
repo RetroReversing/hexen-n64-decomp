@@ -25,8 +25,8 @@ void canvas_puts(char *s, s32 n, u16 fg, u16 bg);
 void drawPakFreeBlocks(u16 n);
 void drawPakFileRow(s32 col, s32 row, u16 fg, u16 fg2, u16 bg);
 extern s32 osTvType;
-extern u8 s_09_00_00_00_00_00_32_4e_80068C10[];
-extern u8 s_25_00_00_00_00_00_32_4e_800694D0[];
+extern u8 viModeNtscTable[];
+extern u8 osViModePresets[];
 extern u16 pakCursorBlinkColors[];
 extern char sPakManagerHeaderText[];
 extern char sPakManagerFreeBlocksLabel[];
@@ -108,9 +108,9 @@ restart:
     osWritebackDCacheAll();
     osRecvMesg(viQueue, &msg, 1);
     if (osTvType == 1) {
-        osViSetMode(s_09_00_00_00_00_00_32_4e_80068C10);
+        osViSetMode(viModeNtscTable);
     } else if (osTvType == 2) {
-        osViSetMode(s_25_00_00_00_00_00_32_4e_800694D0);
+        osViSetMode(osViModePresets);
     }
     osViSwapBuffer((void *)0x80300000);
     osViBlack(0);

@@ -165,7 +165,7 @@ extern u8 pRandomTable[];
 extern s32 rndIndex;
 void startSound(hx_mobj_t *, s32);
 extern s16 puffType;
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 aimLineAttack(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 void thrustMobj(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 void setPsprite(hx_player_t *, s32, hx_statenum_t);

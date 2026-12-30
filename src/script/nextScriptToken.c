@@ -2,11 +2,11 @@
 #line 1 "func.c"
 #define boolean s16
 extern boolean scriptTokenUnread;
-extern u8 *scriptPtr;
+extern u8 *scriptReadPtr;
 extern u8 *scriptEnd;
 extern s32 scriptLine;
 extern boolean scriptCrossedNewline;
-extern boolean scriptAtEnd;
+extern boolean scriptReachedEnd;
 extern char *scriptToken;
 /* Reads the next whitespace-separated token (or quoted string) from the script into scriptToken, skipping blank space and ; comments and counting lines. Returns 0 at the end of the script. */ boolean nextScriptToken(void) {
     char *tokenOut;
@@ -18,31 +18,31 @@ extern char *scriptToken;
     }
     foundToken = 0;
     scriptCrossedNewline = 0;
-    if (scriptPtr >= scriptEnd) {
-        scriptAtEnd = 1;
+    if (scriptReadPtr >= scriptEnd) {
+        scriptReachedEnd = 1;
         return 0;
     }
     while (foundToken == 0) {
-        while (*scriptPtr <= 32) {
-            if (scriptPtr >= scriptEnd) {
-                scriptAtEnd = 1;
+        while (*scriptReadPtr <= 32) {
+            if (scriptReadPtr >= scriptEnd) {
+                scriptReachedEnd = 1;
                 return 0;
             }
-            if (*scriptPtr++ == '\n') {
+            if (*scriptReadPtr++ == '\n') {
                 scriptLine++;
                 scriptCrossedNewline = 1;
             }
         }
-        if (scriptPtr >= scriptEnd) {
-            scriptAtEnd = 1;
+        if (scriptReadPtr >= scriptEnd) {
+            scriptReachedEnd = 1;
             return 0;
         }
-        if (*scriptPtr != ';') {
+        if (*scriptReadPtr != ';') {
             foundToken = 1;
         } else {
-            while (*scriptPtr++ != '\n') {
-                if (scriptPtr >= scriptEnd) {
-                    scriptAtEnd = 1;
+            while (*scriptReadPtr++ != '\n') {
+                if (scriptReadPtr >= scriptEnd) {
+                    scriptReachedEnd = 1;
                     return 0;
                 }
             }
@@ -51,19 +51,19 @@ extern char *scriptToken;
         }
     }
     tokenOut = scriptToken;
-    if (*scriptPtr == '"') {
-        scriptPtr++;
-        while (*scriptPtr != '"') {
-            *tokenOut++ = *scriptPtr++;
-            if (scriptPtr == scriptEnd || tokenOut == &scriptToken[63]) {
+    if (*scriptReadPtr == '"') {
+        scriptReadPtr++;
+        while (*scriptReadPtr != '"') {
+            *tokenOut++ = *scriptReadPtr++;
+            if (scriptReadPtr == scriptEnd || tokenOut == &scriptToken[63]) {
                 break;
             }
         }
-        scriptPtr++;
+        scriptReadPtr++;
     } else {
-        while (*scriptPtr > 32 && *scriptPtr != ';') {
-            *tokenOut++ = *scriptPtr++;
-            if (scriptPtr == scriptEnd || tokenOut == &scriptToken[63]) {
+        while (*scriptReadPtr > 32 && *scriptReadPtr != ';') {
+            *tokenOut++ = *scriptReadPtr++;
+            if (scriptReadPtr == scriptEnd || tokenOut == &scriptToken[63]) {
                 break;
             }
         }

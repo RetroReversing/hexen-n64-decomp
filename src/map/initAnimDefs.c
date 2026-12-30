@@ -10,7 +10,7 @@
 #define SCI_PIC "pic"
 #define SCI_TICS "tics"
 #define SCI_RAND "rand"
-extern animDef_t anims[20];
+extern animDef_t animDefs[20];
 extern int numAnims;
 void openSequenceScript(char *name);
 boolean nextScriptToken(void);
@@ -27,7 +27,7 @@ extern int scriptNumber;
 void scriptPushBackToken(void);
 void closeSequenceScript(void);
 
-/* Parses the ANIMDEFS script into the anims and animFrames tables, skipping entries whose flat or texture is missing. */ void initAnimDefs(void)
+/* Parses the ANIMDEFS script into the animDefs and animFrames tables, skipping entries whose flat or texture is missing. */ void initAnimDefs(void)
 {
 	int base;
 	int mod;
@@ -37,7 +37,7 @@ void closeSequenceScript(void);
 	boolean doneEntry;
 
 	frameIndex = 0;
-	anim = anims;
+	anim = animDefs;
 	numAnims = 0;
 	openSequenceScript(ANIM_SCRIPT_NAME);
 	while(nextScriptToken())

@@ -163,7 +163,7 @@ typedef struct hx_player_s {
 extern u8 pRandomTable[];
 extern s32 rndIndex;
 void startSound(hx_mobj_t *, s32);
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 void P_DamageMobj(hx_mobj_t *, hx_mobj_t *, hx_mobj_t *, s32);
 s32 aimLineAttack(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 extern s32 weaponManaCost[4][4];

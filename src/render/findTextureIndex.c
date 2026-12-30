@@ -4,9 +4,9 @@ s32 strncmpNoCase(void *, u8 *, s32);
 extern s16 numTextures;
 extern s32 textures;
 extern s32 prevMap;
-extern s32 s_BOOKS01_8013A860;
-extern s32 s_BOOKS02_8013A868;
-extern s32 s_BOOKS03_8013A870;
+extern s32 texNameBooks01;
+extern s32 texNameBooks02;
+extern s32 texNameBooks03;
 
 /* Returns the index of the texture named by name, checking the three BOOKS animation names on the last map first; -1 if not found, 0 for a "-" name. */ s32 findTextureIndex(u8 *name) {
     s32 offset;
@@ -16,13 +16,13 @@ extern s32 s_BOOKS03_8013A870;
         return 0;
     }
     if (prevMap == 0x1B) {
-        if (strncmpNoCase(&s_BOOKS01_8013A860, name, 7) == 0) {
+        if (strncmpNoCase(&texNameBooks01, name, 7) == 0) {
             return numTextures - 3;
         }
-        if (strncmpNoCase(&s_BOOKS02_8013A868, name, 7) == 0) {
+        if (strncmpNoCase(&texNameBooks02, name, 7) == 0) {
             return numTextures - 2;
         }
-        if (strncmpNoCase(&s_BOOKS03_8013A870, name, 7) == 0) {
+        if (strncmpNoCase(&texNameBooks03, name, 7) == 0) {
             return numTextures - 1;
         }
     }

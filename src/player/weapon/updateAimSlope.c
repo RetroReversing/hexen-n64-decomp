@@ -159,7 +159,7 @@ typedef struct hx_player_s {
     s16 jumpTics;
     s32 worldTimer;
 } hx_player_t;
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 aimLineAttack(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 void updateAimSlope(hx_mobj_t *);
 extern hx_fixed_t autoAimPitch;

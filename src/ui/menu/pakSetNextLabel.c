@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK *pakTextBase;
-extern M2C_UNK s_NEXT_PAK_8013C42C;
+extern M2C_UNK msgPakNextLabel;
 
 /* Points the controller pak menu label at the "NEXT PAK" string. */ void pakSetNextLabel(void) {
-    pakTextBase = &s_NEXT_PAK_8013C42C;
+    pakTextBase = &msgPakNextLabel;
 }

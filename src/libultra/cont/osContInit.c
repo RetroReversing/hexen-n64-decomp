@@ -622,7 +622,7 @@ u8 __osContDataCrc(u8 *data);
 s32 __osPfsGetStatus(OSMesgQueue *queue, int channel);
 extern u8 __osContLastCmd;
 extern OSTimer __osEepromTimer;
-extern OSMesg D_800CDF40;
+extern OSMesg contPollMsgBuf;
 extern OSMesgQueue contPollMsgQueue;
 extern OSPifRam D_801144D0;
 extern OSPifRam __osContPifRam;
@@ -639,7 +639,7 @@ u8 __osContLastCmd;
 u8 __osMaxControllers;
 OSTimer __osEepromTimer;
 OSMesgQueue contPollMsgQueue   ;
-OSMesg D_800CDF40;
+OSMesg contPollMsgBuf;
 s32 osContInitDone = 0 ;
 /* libultra: initialises the controller interface once, probes the pak/controllers over the SI bus and resets the controller command state. */ s32 osContInit(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
     OSMesg dummy;
@@ -666,7 +666,7 @@ s32 osContInitDone = 0 ;
     contGetInitData(bitpattern, data);
     __osContLastCmd = 0 ;
     __osSiCreateAccessQueue();
-    osCreateMesgQueue(&contPollMsgQueue, &D_800CDF40, 1);
+    osCreateMesgQueue(&contPollMsgQueue, &contPollMsgBuf, 1);
     return ret;
 }
 void contGetInitData(u8* pattern, OSContStatus* data);

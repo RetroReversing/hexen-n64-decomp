@@ -164,7 +164,7 @@ typedef struct hx_player_s {
 } hx_player_t;
 f32 cosFloat(f32);
 f32 func_80059D80(f32);
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 tryMove(hx_mobj_t *, hx_fixed_t, hx_fixed_t);
 void explodeMissile(hx_mobj_t *);
 hx_mobj_t *spawnMobj(hx_fixed_t, hx_fixed_t, hx_fixed_t, s16);

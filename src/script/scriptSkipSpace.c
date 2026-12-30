@@ -1,15 +1,15 @@
 #include "decompdecomp_sync_d5cc9d19bdfa076a88e6.h"
 #line 1 "func.c"
-extern u32 scriptPtr;
+extern u32 scriptReadPtr;
 extern u32 scriptEnd;
 
-/* Skips blanks in the script text at scriptPtr; returns 1 if a token starts on this line, or 0 at end of line, end of script, or a ';' comment. */ s32 scriptSkipSpace(void) {
+/* Skips blanks in the script text at scriptReadPtr; returns 1 if a token starts on this line, or 0 at end of line, end of script, or a ';' comment. */ s32 scriptSkipSpace(void) {
     u32 pos;
     s32 ch;
     s32 newline;
 
     newline = 0xA;
-    pos = scriptPtr;
+    pos = scriptReadPtr;
     if (pos >= (u32) scriptEnd) {
         return 0;
     }

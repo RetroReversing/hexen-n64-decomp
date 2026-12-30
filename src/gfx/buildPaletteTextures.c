@@ -7,8 +7,8 @@ extern u16 paletteTintR;
 extern u16 paletteTintG;
 extern u16 paletteTintB;
 extern u16 paletteTexBank[];
-extern char lumpPlaypalBank0[];
-extern char lumpPlaypalBank1[];
+extern char lumpNamePlaypalBank0[];
+extern char lumpNamePlaypalBank1[];
 extern char lumpTitlePal[];
 
 void zoneFree(void *);
@@ -50,7 +50,7 @@ extern char lumpPlaypalTint[];
     }
     paletteTintValid = -1;
     paletteTintR = paletteTintG = paletteTintB = 0;
-    srcPal = cacheLump(lumpPlaypalBank0, 1);
+    srcPal = cacheLump(lumpNamePlaypalBank0, 1);
     texOut = paletteTexBank;
     for (i = 0; i < 255; i++) {
         texel = (srcPal[i].r >> 3) << 11;
@@ -60,7 +60,7 @@ extern char lumpPlaypalTint[];
         *texOut++ = texel;
     }
     *texOut = 0;
-    srcPal = cacheLump(lumpPlaypalBank1, 1);
+    srcPal = cacheLump(lumpNamePlaypalBank1, 1);
     texOut = &paletteTexBank[0x800];
     for (i = 0; i < 255; i++) {
         texel = (srcPal[i].r >> 3) << 11;

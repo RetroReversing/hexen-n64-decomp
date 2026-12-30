@@ -20,12 +20,12 @@ extern f32 m2c_fbits;
 
 M2C_UNK zoneFree(s32);                         /* extern */
 extern s32 intermissionMode;
-extern s32 interPicLump;
+extern s32 intermissionPicHandle;
 extern s32 clusterTextTics;
 
 /* Frees the intermission background picture once cluster text is running or the intermission is in mode 2. */ void intermissionFreePic(void) {
     if ((clusterTextTics != 0) || (intermissionMode == 2)) {
-        zoneFree(interPicLump);
+        zoneFree(intermissionPicHandle);
     }
 }
 

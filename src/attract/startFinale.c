@@ -4,7 +4,7 @@ void zoneFreeTagsAllZones(s32, s32);
 s32 getLumpNumForName(char *);
 void clearPlayerMessageTics(void *);
 extern s16 automapOn[];
-extern char s_FINALE1_80138B6C[];
+extern char finaleMusicLumpName1[];
 extern s32 finaleText1;
 extern s32 finaleStage;
 extern s32 finaleTimer;
@@ -46,7 +46,7 @@ extern s32 viewportLayout;
     finaleTimer = 0;
     finaleText = finaleText1;
     finaleStageTics = 0x46;
-    finaleMusicLump = getLumpNumForName(s_FINALE1_80138B6C);
+    finaleMusicLump = getLumpNumForName(finaleMusicLumpName1);
     D_8013DA50 = 0;
     zoneFreeTagsAllZones(5, 0xFF);
 }

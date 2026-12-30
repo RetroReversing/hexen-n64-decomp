@@ -195,7 +195,7 @@ extern s16 validCount;
 extern hx_sector_t *sectors;
 extern hx_subsector_t *subsectors;
 extern hx_seg_t *segs;
-extern s32 solidClipChanges, D_80141658;
+extern s32 solidClipChangeCount, D_80141658;
 extern hx_sector_t *frontsector, *backsector;
 void addLine(hx_seg_t *);
 void addSubsectorSegs(s32);

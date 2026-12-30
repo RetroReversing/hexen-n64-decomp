@@ -23,13 +23,13 @@ s32 killAllMonsters();                                /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *, s32);              /* extern */
 extern s32 cheatEnabledMask;
 extern s32 gameSkill;
-extern M2C_UNK s_d_MONSTERS_KILLED_8013C608;
+extern M2C_UNK msgMonstersKilledFmt;
 
 /* Cheat: when cheat bit 8 is on and skill is not 4, kills all monsters and shows the number killed. */ void cheatKillAllMonsters(s32 unused) {
     char message[0x24];
 
     if ((cheatEnabledMask & 8) && (gameSkill != 4)) {
-        sprintf(message, &s_d_MONSTERS_KILLED_8013C608, killAllMonsters());
+        sprintf(message, &msgMonstersKilledFmt, killAllMonsters());
         showHudMessage(message, 0x28, 0x1E);
     }
 }

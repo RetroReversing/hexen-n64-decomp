@@ -33,49 +33,49 @@ extern s32 menuPlayerCount;
 extern s16 optPanel;
 extern s32 menuPlayerNum;
 extern s16 D_8014A60A;
-extern M2C_UNK s_AUTO_CENTER_8013C138;
-extern M2C_UNK s_MANUAL_CENTER_8013C144;
-extern M2C_UNK s_NO_8013C114;
-extern M2C_UNK s_NO_8013C124;
-extern M2C_UNK s_OPTIONS_8013C0FC;
-extern M2C_UNK s_PAD_8013C12C;
-extern M2C_UNK s_PANEL_8013C104;
-extern M2C_UNK s_STICK_8013C130;
-extern M2C_UNK s_YES_8013C10C;
-extern M2C_UNK s_YES_8013C11C;
+extern M2C_UNK msgAutoCenterLabel;
+extern M2C_UNK msgManualCenterOption;
+extern M2C_UNK sOptionValueNo;
+extern M2C_UNK msgNoOptionValue;
+extern M2C_UNK msgOptionsHeader;
+extern M2C_UNK msgControlsPadLabel;
+extern M2C_UNK msgControlsPanelLabel;
+extern M2C_UNK msgStickLabel;
+extern M2C_UNK msgYesPanel;
+extern M2C_UNK msgYesOptionValue;
 
 /* Draws the controls options page: panel, yes/no and auto-center rows, and the pad/stick and centering labels for the selected controller. */ void drawControlsMenu(void) {
-    drawMenuHeader(&s_OPTIONS_8013C0FC, 0x10);
+    drawMenuHeader(&msgOptionsHeader, 0x10);
     if (menuPlayerCount != 1) {
         setMenuFade(0x80);
     }
-    drawMenuText((s32) &s_PANEL_8013C104, 0x58, 0x4E);
+    drawMenuText((s32) &msgControlsPanelLabel, 0x58, 0x4E);
     if (optPanel != 0) {
-        drawMenuText((s32) &s_YES_8013C10C, 0xD0, 0x4E);
+        drawMenuText((s32) &msgYesPanel, 0xD0, 0x4E);
     } else {
-        drawMenuText((s32) &s_NO_8013C114, 0xD0, 0x4E);
+        drawMenuText((s32) &sOptionValueNo, 0xD0, 0x4E);
     }
     if (menuPlayerCount != 1) {
         resetMenuFade();
     }
     if (D_8014A60A != 0) {
-        drawMenuText((s32) &s_YES_8013C11C, 0xD0, 0x3A);
+        drawMenuText((s32) &msgYesOptionValue, 0xD0, 0x3A);
     } else {
-        drawMenuText((s32) &s_NO_8013C124, 0xD0, 0x3A);
+        drawMenuText((s32) &msgNoOptionValue, 0xD0, 0x3A);
     }
     drawMenuSlider(&D_80136C38, 3, 0x10, sfxLevel);
     drawMenuSlider(&D_80136C38, 5, 0x10, musicVolumeLevel);
     if (D_80136C44 == 8) {
         if (*(&playerMoveMode + menuPlayerNum) == 1) {
-            drawMenuText((s32) &s_PAD_8013C12C, 0xAE, 0xB2);
+            drawMenuText((s32) &msgControlsPadLabel, 0xAE, 0xB2);
         } else {
-            drawMenuText((s32) &s_STICK_8013C130, 0xAE, 0xB2);
+            drawMenuText((s32) &msgStickLabel, 0xAE, 0xB2);
         }
         if (*(&playerAutoCenter + menuPlayerNum) != 0) {
-            drawMenuText((s32) &s_AUTO_CENTER_8013C138, 0x58, 0xC6);
+            drawMenuText((s32) &msgAutoCenterLabel, 0x58, 0xC6);
             return;
         }
-        drawMenuText((s32) &s_MANUAL_CENTER_8013C144, 0x58, 0xC6);
+        drawMenuText((s32) &msgManualCenterOption, 0x58, 0xC6);
     }
 }
 

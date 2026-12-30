@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_dfbbeacd4ea3173ce162.h"
 #line 1 "func.c"
 typedef struct { s32 m[16]; } Mtx;
-extern Mtx orthoMtx, perspMtx, automapModelMtx, viewMtx; extern u16 perspNorm;
+extern Mtx orthoMtx, perspMtx, automapModelMtx, viewMtx; extern u16 perspNormFactor;
 void guPerspective(Mtx *, u16 *, f32, f32, f32, f32, f32);
 void guOrthoMatrixL(Mtx *, f32, f32, f32, f32, f32, f32, f32);
 void guLookAt(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -11,7 +11,7 @@ void guRotate(Mtx *, f32, f32, f32, f32); void guScale(Mtx *, f32, f32, f32);
 /* Builds the 3D perspective, 2D ortho, view and rotation matrices used when drawing the screen. */ void setupViewMatrices(f32 farPlane) {
     Mtx m;
     f32 unused0, unused1;
-    guPerspective(&perspMtx, &perspNorm, 67.5f, 1.6296296f, 1.0f, farPlane, 1.0f);
+    guPerspective(&perspMtx, &perspNormFactor, 67.5f, 1.6296296f, 1.0f, farPlane, 1.0f);
     guOrthoMatrixL(&orthoMtx, 0.0f, 320.0f, 240.0f, 0.0f, -200.0f, 200.0f, 1.0f);
     guLookAt(&viewMtx, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -100.0f, 0.0f, -1.0f, 0.0f);
     guTranslate(&m, 0.0f, 0.0f, 0.0f);

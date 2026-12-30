@@ -13,7 +13,7 @@ extern GfxTask gfxTasks[2];
 extern OSScTask *curGfxTask;
 extern s32 gfxBankIndex, gfxTaskPending, gfxFrameActive;
 extern Gfx *gDisplayListPos, *gfxDisplayListStart;
-extern u8 rspBootUcode[], rspBootUcodeEnd[], rspUcode[], rspUcodeData[], sRspUcodeDataSection[], rspOutputBuf[], rspOutputBufEnd[], rspYieldData[], gfxMsgQueue[];
+extern u8 rspBootUcode[], rspBootUcodeEnd[], rspUcode[], rspUcodeData[], sRspUcodeDataSection[], rspOutputBuf[], audioHeapArea[], rspYieldBuf[], gfxMsgQueue[];
 void waitGfxTaskDone(void); void osWritebackDCacheAll(void); void sendGfxTask(void);
 //==
 /* Ends the display list and fills the next graphics task (ucode, display list, framebuffer, message queue), then writes back the data cache and hands the task to the RSP scheduler. */ void submitGfxTask(void) {
@@ -35,8 +35,8 @@ void waitGfxTaskDone(void); void osWritebackDCacheAll(void); void sendGfxTask(vo
     curGfxTask->list.dram_stack = 0;
     curGfxTask->list.dram_stack_size = 0;
     curGfxTask->list.output_buff = rspOutputBuf;
-    curGfxTask->list.output_buff_size = rspOutputBufEnd;
-    curGfxTask->list.yield_data_ptr = rspYieldData;
+    curGfxTask->list.output_buff_size = audioHeapArea;
+    curGfxTask->list.yield_data_ptr = rspYieldBuf;
     curGfxTask->list.yield_data_size = 0xC00;
     curGfxTask->next = 0;
     if (gfxFrameActive) curGfxTask->flags = 0x63; else curGfxTask->flags = 0x23;

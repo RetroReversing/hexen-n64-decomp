@@ -163,7 +163,7 @@ typedef struct hx_player_s {
 extern u8 pRandomTable[];
 extern s32 rndIndex;
 extern s16 puffType;
-extern hx_mobj_t *lastPuff, *linetarget, *blockingMobj;
+extern hx_mobj_t *lastPuffMobj, *linetarget, *blockingMobj;
 s32 aimLineAttack(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 void thrustMobj(hx_mobj_t *, hx_angle_t, hx_fixed_t);
 extern s32 weaponManaCost[4][4];
@@ -209,11 +209,11 @@ void turnToLineTarget(hx_mobj_t *);
    goto hammerdone;
   }
  }
- lastPuff = ((void *)0);
+ lastPuffMobj = ((void *)0);
  angle = pmo->angle;
  slope = aimLineAttack(pmo, angle, ((((64*0x10000))+((64*0x10000))/2)));
  lineAttack(pmo, angle, ((((64*0x10000))+((64*0x10000))/2)), slope, damage);
- if(lastPuff)
+ if(lastPuffMobj)
  {
   pmo->special1 = 0;
  }

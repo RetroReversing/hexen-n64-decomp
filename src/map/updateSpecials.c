@@ -3,7 +3,7 @@
 #define P_Random() (pRandomTable[(++rndIndex) & 0xFF])
 #define ANIM_FLAT 0
 extern int numAnims;
-extern animDef_t anims[20];
+extern animDef_t animDefs[20];
 extern frameDef_t animFrames[96];
 extern int rndIndex;
 extern u8 pRandomTable[];
@@ -27,7 +27,7 @@ void updateSpecials(void)
 	// Animate flats and textures
 	for(i = 0; i < numAnims; i++)
 	{
-		anim = &anims[i];
+		anim = &animDefs[i];
 		anim->tics--;
 		if(anim->tics == 0)
 		{

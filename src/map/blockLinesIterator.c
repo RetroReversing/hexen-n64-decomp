@@ -9,7 +9,7 @@ extern int blockmapWidth;
 extern int blockmapHeight;
 extern s16 validCount;
 extern short *blockmapOffsets;
-extern short *blockmapLines;
+extern short *blockmapData;
 extern line_t *lines;
 
 /* Calls callback on each linedef in blockmap cell (x, y), including those of moving polyobjects, once per line per validCount; stops and returns false if the callback does. */ boolean blockLinesIterator (int x, int y, boolean(*func)(line_t*) )
@@ -55,7 +55,7 @@ extern line_t *lines;
 
 	offset = *(blockmapOffsets+offset);
 
-	for ( lineList = blockmapLines+offset ; *lineList != -1 ; lineList++)
+	for ( lineList = blockmapData+offset ; *lineList != -1 ; lineList++)
 	{
 		ld = &lines[*lineList];
 		if (ld->validcount == validCount)

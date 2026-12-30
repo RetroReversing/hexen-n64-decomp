@@ -1,12 +1,12 @@
 #include "decompdecomp_sync_d5cc9d19bdfa076a88e6.h"
 #line 1 "func.c"
 void setupViewMatrices(f32);
-extern u8 D_8013187A[];
+extern u8 viewportLayoutValue1Table[];
 extern u8 viewportLayoutValue2Table[];
 extern u8 viewportLayoutFlagTable[];
 extern u8 viewportLayoutValue4Table[];
 extern u8 viewportLayoutValue3Table[];
-extern u8 D_801318B6[];
+extern u8 viewportLayoutValue5Table[];
 extern s32 prevMap;
 extern s16 D_80144960;
 extern s16 D_80144962;
@@ -20,7 +20,7 @@ extern s32 viewportLayout;
     s32 layoutOffset;
 
     layoutOffset = viewportLayout * 2;
-    D_80144964 = *(s16 *)(D_8013187A + layoutOffset);
+    D_80144964 = *(s16 *)(viewportLayoutValue1Table + layoutOffset);
     if ((viewportLayout == 1) && ((prevMap == 6) || (prevMap == 0x16) || (prevMap == 0x22))) {
         D_80144964 += 0x3E8;
     }
@@ -28,7 +28,7 @@ extern s32 viewportLayout;
     D_80144968 = *(s16 *)(viewportLayoutFlagTable + layoutOffset);
     D_80144960 = *(s16 *)(viewportLayoutValue4Table + layoutOffset);
     D_80144962 = *(s16 *)(viewportLayoutValue3Table + layoutOffset);
-    D_8014496A = *(s16 *)(D_801318B6 + layoutOffset);
+    D_8014496A = *(s16 *)(viewportLayoutValue5Table + layoutOffset);
     setupViewMatrices((f32)D_80144964);
 }
 

@@ -6,7 +6,7 @@ typedef union { struct { unsigned int w0, w1; } words; long long int force_struc
 typedef struct { s32 x, y; } fpoint_t;
 typedef struct { fpoint_t a, b; } fline_t;
 extern Gfx *gDisplayListPos, *gDisplayListEnd;
-extern Vtx *gVtxPos, *gVtxEnd;
+extern Vtx *gVtxPos, *gVtxLimit;
 extern s32 gfxFrameActive, consolePlayer;
 extern s32 automapViewX, automapViewY, automapViewW, automapViewH;
 extern s32 automapColorR, automapColorG, automapColorB;
@@ -26,7 +26,7 @@ void drawAutomapLine(fline_t *line, s32 colorIndex) {
     setAutomapColor(colorIndex);
     alphaA = automapLineAlpha(line->a.x, line->a.y);
     alphaB = automapLineAlpha(line->b.x, line->b.y);
-    if (gDisplayListPos > gDisplayListEnd || gVtxPos > gVtxEnd) {
+    if (gDisplayListPos > gDisplayListEnd || gVtxPos > gVtxLimit) {
         gfxSubmitFrame();
         gfxBeginFrame(3);
         setAutomapGfxState();

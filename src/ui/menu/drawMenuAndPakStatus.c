@@ -27,24 +27,24 @@ extern Slot *currentMenu;
 extern s32 itemOn;
 extern s32 titleAnimTick;
 extern s32 loadGameTimer;
-extern s32 messageParam;
+extern s32 messageBoxY;
 extern s32 messageActive;
-extern s32 s_ALL_NOTES_USED_8013BE18;
-extern s32 s_A_CONTROLLER_PAK_CANNOT_8013BD94;
-extern s32 s_CANNOT_BE_USED_FOR_SAVE_8013BDE8;
-extern s32 s_CANNOT_BE_USED_FOR_SAVE_8013BE28;
-extern s32 s_CONTROLLER_PAK_8013BDD0;
-extern s32 s_CONTROLLER_PAK_8013BE08;
-extern s32 s_CONTROLLER_PAK_8013BE48;
-extern s32 s_DAMAGED_8013BDE0;
-extern s32 s_FREE_PAGES_FOR_SAVE_GAME_8013BE68;
-extern s32 s_GAME_CANNOT_BE_SAVED_8013BDB8;
-extern s32 s_INSUFFICIENT_8013BE58;
-extern s32 s_M_HTIC_8013BD6C;
-extern s32 s_M_SLCTR1_8013BD54;
-extern s32 s_M_SLCTR2_8013BD60;
-extern s32 s_PRESS_START_FOR_MENU_8013BD7C;
-extern s32 s_TM_BIG_8013BD74;
+extern s32 msgAllNotesUsed;
+extern s32 msgNoControllerPakLine1;
+extern s32 msgCannotBeUsedForSaveGames;
+extern s32 controllerPakUnusableMsgLine2;
+extern s32 msgControllerPakTitle;
+extern s32 msgControllerPakTitle2;
+extern s32 msgControllerPakTitle3;
+extern s32 gMsgDamaged;
+extern s32 msgFreePagesForSaveGame;
+extern s32 pakNotFoundMsgLine2;
+extern s32 msgInsufficient;
+extern s32 menuTitleHereticLump;
+extern s32 lumpNameMenuSelector1;
+extern s32 lumpNameMenuSelector2;
+extern s32 msgPressStartForMenu;
+extern s32 lumpNameTmBig;
 
 /* Draws the open menu (its items and selector), or while in the title/demo screens the start prompt and controller-pak status; then any pending message. */
 void drawMenuAndPakStatus(void) {
@@ -76,23 +76,23 @@ void drawMenuAndPakStatus(void) {
             y = currentMenu->base + itemOn * 0x14 - 1;
             if (loadGameTimer != 0) {
                 x = loadGameTimer;
-                y = messageParam;
+                y = messageBoxY;
             }
             drawPatchAt(x - 0x1C, y,
-                cacheLump((titleAnimTick & 0x10) ? &s_M_SLCTR1_8013BD54 : &s_M_SLCTR2_8013BD60, 0x62));
+                cacheLump((titleAnimTick & 0x10) ? &lumpNameMenuSelector1 : &lumpNameMenuSelector2, 0x62));
             goto block_47;
         }
     } else {
         if (gameState == 3 || demoplayback != 0) {
             resetMenuFade();
-            drawPatchAt(0x58, 0x10, cacheLump(&s_M_HTIC_8013BD6C, 0x62));
-            drawPatchAt(0xE8, 0x10, cacheLump(&s_TM_BIG_8013BD74, 0x62));
+            drawPatchAt(0x58, 0x10, cacheLump(&menuTitleHereticLump, 0x62));
+            drawPatchAt(0xE8, 0x10, cacheLump(&lumpNameTmBig, 0x62));
             if (getTicTime() & 0x10) {
-                drawMenuText((s32)&s_PRESS_START_FOR_MENU_8013BD7C, 0x40, 0xC0);
+                drawMenuText((s32)&msgPressStartForMenu, 0x40, 0xC0);
             }
             if (pakPresentCount == 0) {
-                drawCenteredMsg((s32)&s_A_CONTROLLER_PAK_CANNOT_8013BD94, 0x46);
-                drawCenteredMsg((s32)&s_GAME_CANNOT_BE_SAVED_8013BDB8, 0x50);
+                drawCenteredMsg((s32)&msgNoControllerPakLine1, 0x46);
+                drawCenteredMsg((s32)&pakNotFoundMsgLine2, 0x50);
             } else {
                 x = 0;
                 for (i = 0; i < pakPresentCount; i++) {
@@ -102,8 +102,8 @@ void drawMenuAndPakStatus(void) {
                 }
                 y = 0x46;
                 if (x != 0) {
-                    drawSlotList(x, &s_CONTROLLER_PAK_8013BDD0, &s_DAMAGED_8013BDE0, 0x46);
-                    drawCenteredMsg((s32)&s_CANNOT_BE_USED_FOR_SAVE_8013BDE8, 0x50);
+                    drawSlotList(x, &msgControllerPakTitle, &gMsgDamaged, 0x46);
+                    drawCenteredMsg((s32)&msgCannotBeUsedForSaveGames, 0x50);
                     y = 0x5A;
                 }
                 x = 0;
@@ -113,8 +113,8 @@ void drawMenuAndPakStatus(void) {
                     }
                 }
                 if (x != 0) {
-                    drawSlotList(x, &s_CONTROLLER_PAK_8013BE08, &s_ALL_NOTES_USED_8013BE18, y);
-                    drawCenteredMsg((s32)&s_CANNOT_BE_USED_FOR_SAVE_8013BE28, y + 0xA);
+                    drawSlotList(x, &msgControllerPakTitle2, &msgAllNotesUsed, y);
+                    drawCenteredMsg((s32)&controllerPakUnusableMsgLine2, y + 0xA);
                     y += 0x14;
                 }
                 x = 0;
@@ -124,8 +124,8 @@ void drawMenuAndPakStatus(void) {
                     }
                 }
                 if (x != 0) {
-                    drawSlotList(x, &s_CONTROLLER_PAK_8013BE48, &s_INSUFFICIENT_8013BE58, y);
-                    drawCenteredMsg((s32)&s_FREE_PAGES_FOR_SAVE_GAME_8013BE68, y + 0xA);
+                    drawSlotList(x, &msgControllerPakTitle3, &msgInsufficient, y);
+                    drawCenteredMsg((s32)&msgFreePagesForSaveGame, y + 0xA);
                 }
             }
         }

@@ -15,7 +15,7 @@ extern s32 cheatEnabledMask;
 extern s32 menuPlayerNum;
 extern s32 gameSkill;
 extern u8 players[];
-extern u8 s_ALL_ARTIFACTS_8013C628;
+extern u8 cheatMsgAllArtifacts;
 
 /* Cheat: when cheatEnabledMask bit 0x40 is set and skill is not 4, gives the menu player 25 of each artifact (ids 1-15, skipping 5) and shows the ALL ARTIFACTS message. */ void cheatGiveAllArtifacts(s32 arg0) {
     s32 artifactId;
@@ -34,7 +34,7 @@ extern u8 s_ALL_ARTIFACTS_8013C628;
                 }
                 artifactId += 1;
             } while (artifactId != 0x10);
-            showHudMessage(&s_ALL_ARTIFACTS_8013C628, 0x28, 0x1E);
+            showHudMessage(&cheatMsgAllArtifacts, 0x28, 0x1E);
         }
     }
 }

@@ -27,12 +27,12 @@ void restartAttractMode(void); /* matched callee */
 M2C_UNK drawMenuHeader(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK checkCheatEntry();                            /* extern */
 M2C_UNK closeMenu();                            /* extern */
-extern s32 startupFrameCount;
+extern s32 startupFrameCountdown;
 extern s16 messageConfirmed;
-extern M2C_UNK s_PAUSED_8013C0F4;
+extern M2C_UNK msgPaused;
 
 /* Per-frame pause menu update: draws the PAUSED header; when the close flag is set, it clears it, tears the menu down and restarts the frame layout, otherwise it checks for cheat entry. */ void pauseMenuFrame(void) {
-    drawMenuHeader(&s_PAUSED_8013C0F4, 0x10);
+    drawMenuHeader(&msgPaused, 0x10);
     if (messageConfirmed != 0) {
         messageConfirmed = 0;
         probeControllerPaks();
@@ -42,7 +42,7 @@ extern M2C_UNK s_PAUSED_8013C0F4;
         gfxWaitTaskDone();
         restartAttractMode();
         gfxBeginFrameForLayout();
-        startupFrameCount = 4;
+        startupFrameCountdown = 4;
         return;
     }
     checkCheatEntry();

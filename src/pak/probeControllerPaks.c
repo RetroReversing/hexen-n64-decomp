@@ -4,7 +4,7 @@ typedef struct { s32 w[26]; } OSPfs; /* 0x68 */
 extern u8 contMsgQueue[];
 extern s32 numPakPorts, pakPorts[], pakPortReady[], pakFreeNotes[], pakFreeBlocks[], pakHasSaveFile[];
 extern u32 hexenNoteGameCode; extern u16 pakCompanyCode;
-extern u8 noteExtBuf[4], hexenNoteName[16];
+extern u8 pakNoteExt[4], hexenNoteName[16];
 void *zMalloc(s32, s32, void *); void clearMemory(void *, s32, s32); void zoneFree(void *);
 s32 controllerPakCheck(s32);
 s32 initPfsPak(void *, OSPfs *, s32);
@@ -41,15 +41,15 @@ s32 osPfsDeleteFile(OSPfs *, u16, u32, u8 *, u8 *);
             err = osPfsNumFiles(&pakFs, &fileNo, &used);
             if (err != 0) controllerPakCheck(err);
             else pakFreeNotes[i] = fileNo - used;
-            noteExtBuf[0] = 0;
-            err = osPfsFindFile(&pakFs, pakCompanyCode, hexenNoteGameCode, hexenNoteName, noteExtBuf, &fileNo);
+            pakNoteExt[0] = 0;
+            err = osPfsFindFile(&pakFs, pakCompanyCode, hexenNoteGameCode, hexenNoteName, pakNoteExt, &fileNo);
             if ((err == 0 ? 0 : 1) == 1) {
-                noteExtBuf[0] = 0x11;
+                pakNoteExt[0] = 0x11;
 noteBuf[0x10] = 0x2A; noteBuf[0x13] = noteBuf[0x11] = 0xFF; noteBuf[0x12] = 0xFF;
-                if (osPfsAllocateFile(&pakFs, pakCompanyCode, hexenNoteGameCode, hexenNoteName, noteExtBuf, 0x100, &fileNo) == 0) {
+                if (osPfsAllocateFile(&pakFs, pakCompanyCode, hexenNoteGameCode, hexenNoteName, pakNoteExt, 0x100, &fileNo) == 0) {
                     osPfsReadWriteFile(&pakFs, fileNo, 1, 0, 0x100, noteBuf);
-                    err = osPfsFindFile(&pakFs, pakCompanyCode, hexenNoteGameCode, hexenNoteName, noteExtBuf, &fileNo);
-                    if (err == 0) err = osPfsDeleteFile(&pakFs, pakCompanyCode, hexenNoteGameCode, hexenNoteName, noteExtBuf);
+                    err = osPfsFindFile(&pakFs, pakCompanyCode, hexenNoteGameCode, hexenNoteName, pakNoteExt, &fileNo);
+                    if (err == 0) err = osPfsDeleteFile(&pakFs, pakCompanyCode, hexenNoteGameCode, hexenNoteName, pakNoteExt);
                 } else {
                     err = 0;
                 }

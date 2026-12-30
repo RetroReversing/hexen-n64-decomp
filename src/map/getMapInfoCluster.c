@@ -3,7 +3,7 @@
 s32 clampMapNumber();
 extern char mapInfoBase[];
 
-/* Returns the cluster number stored at the start of a map's 0x40-byte mapInfo entry. */
+/* Returns the cluster number stored at the start of a map's 0x40-byte mapInfoEntries entry. */
 s16 getMapInfoCluster(s32 mapNum) {
     return *(s16 *)(mapInfoBase + (clampMapNumber(mapNum) << 6));
 }
